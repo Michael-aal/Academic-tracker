@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const API_BASE = (window.AT_API_BASE || "https://academic-tracker-0b2q.onrender.com").replace(/\/$/, "");
+  const API_BASE = (window.AT_API_BASE || (["localhost", "127.0.0.1"].includes(window.location.hostname) ? window.location.origin : "https://academic-tracker-0b2q.onrender.com")).replace(/\/$/, "");
   const token = localStorage.getItem("academic-tracker-token");
   if (!token) { window.location.replace("login.html"); return; }
 
