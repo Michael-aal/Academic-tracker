@@ -17,7 +17,7 @@
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
-  const API_BASE = (window.AT_API_BASE || "https://academic-tracker-0b2q.onrender.com").replace(/\/$/, "");
+  const API_BASE = (window.AT_API_BASE || (["localhost", "127.0.0.1"].includes(window.location.hostname) ? window.location.origin : "https://academic-tracker-0b2q.onrender.com")).replace(/\/$/, "");
   const apiToken = () => localStorage.getItem("academic-tracker-token") || "";
   const accountUserId = () => { try { return JSON.parse(localStorage.getItem("academic-tracker-user") || "null")?.id || null; } catch { return null; } };
   async function apiRequest(path, options = {}) {
