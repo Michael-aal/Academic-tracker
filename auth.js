@@ -1,5 +1,5 @@
 (() => {
-  const API_BASE = (window.AT_API_BASE || 'https://academic-tracker-0b2q.onrender.com').replace(/\/$/, '');
+  const API_BASE = (window.AT_API_BASE || (["localhost", "127.0.0.1"].includes(window.location.hostname) ? window.location.origin : "https://academic-tracker-0b2q.onrender.com")).replace(/\/$/, '');
   const form = document.getElementById('auth-form');
   if (!form) return;
   const mode = document.body.dataset.mode;
