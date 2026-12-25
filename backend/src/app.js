@@ -28,7 +28,15 @@ const frontendRoot = path.resolve(__dirname, "../..");
 // hop so IP-based rate limits use the originating client address.
 app.set("trust proxy", process.env.NODE_ENV === "production" ? 1 : false);
 app.disable("x-powered-by");
-app.use(helmet());
+// Keep Helmet's default Content-Security-Policy on API responses. The existing
+// static HTML application is served with Helmet's other security headers but
+// without a new CSP that could unexpectedly block its established page scripts.
+const apiHelmet = helmet();
+const frontendHelmet = helmet({ contentSecurityPolicy: false });
+app.use((req, res, next) => {
+  const isApiRequest = req.path === "/api" || req.path.startsWith("/api/");
+  return (isApiRequest ? apiHelmet : frontendHelmet)(req, res, next);
+});
 app.use(cors({
   origin(origin, callback) {
     if (!origin || isAllowedOrigin(origin)) return callback(null, true);
