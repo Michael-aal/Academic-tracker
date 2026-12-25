@@ -1,4 +1,4 @@
-/* Installable PWA experience for Academic Tracker. */
+/* Installable PWA experience for Study Tracer. */
 (() => {
   "use strict";
   if (window.__AT_PWA_INSTALL_INITIALIZED) return;
@@ -55,7 +55,7 @@
     instructions.className = "at-install-help-panel";
     instructions.setAttribute("role", "dialog");
     instructions.setAttribute("aria-modal", "false");
-    instructions.setAttribute("aria-label", "How to install Academic Tracker");
+    instructions.setAttribute("aria-label", "How to install Study Tracer");
 
     const steps = isIOS()
       ? [
@@ -117,14 +117,14 @@
     banner = document.createElement("section");
     banner.className = "at-install-banner";
     banner.setAttribute("role", "region");
-    banner.setAttribute("aria-label", "Install Academic Tracker");
+    banner.setAttribute("aria-label", "Install Study Tracer");
     banner.setAttribute("aria-live", "polite");
     banner.setAttribute("aria-atomic", "true");
     banner.innerHTML = `
-      <span class="at-install-mark" aria-hidden="true">A</span>
+      <span class="at-install-mark" aria-hidden="true">S</span>
       <div class="at-install-copy">
-        <strong>Install Academic Tracker</strong>
-        <p>Get quicker access from your phone’s home screen.</p>
+        <strong>Install Study Tracer</strong>
+        <p>Get quicker access from your home screen.</p>
       </div>
       <div class="at-install-actions">
         <button type="button" class="at-install-primary">Install Now</button>
@@ -175,7 +175,7 @@
   if ("serviceWorker" in navigator && window.isSecureContext) {
     const registerWorker = () => {
       navigator.serviceWorker.register("./sw.js", { scope: "./" })
-        .catch(error => console.warn("Academic Tracker offline support could not be registered.", error));
+        .catch(error => console.warn("Study Tracer offline support could not be registered.", error));
     };
     if (document.readyState === "complete") registerWorker();
     else window.addEventListener("load", registerWorker, { once: true });

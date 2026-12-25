@@ -1,31 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("academic-tracker-theme") === "dark" ? "dark" : "light"; } catch (_) { document.documentElement.dataset.theme = "light"; }</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#100b1b">
-  <meta name="description" content="Your Academic Tracker account notifications and important updates.">
+  <meta name="theme-color" content="#0b0812">
+  <meta name="description" content="Your Study Tracer account notifications and important updates.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-design-system.css">
   <link rel="stylesheet" href="premium-theme.css">
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="global-light-mode.css" data-global-light-mode>
   <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
   <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
   <link rel="stylesheet" href="notifications.css">
-  <link rel="stylesheet" href="preproom-ui.css">
   <script src="global-theme.js" defer></script>
-  <title>Notifications · Academic Tracker</title>
+  <title>Notifications · Study Tracer</title>
 </head>
 <body class="notifications-page">
   <main class="notification-shell">
     <div class="notification-context-links">
-      <a id="notification-context-return" href="dashboard.html">← Back to Academic Tracker</a>
-      <a id="notification-academic-return" href="dashboard.html" hidden>Academic Tracker</a>
+      <a id="notification-context-return" href="dashboard.html">← Back to Study Tracer</a>
     </div>
     <header class="notification-page-heading">
-      <div><p class="notification-eyebrow">YOUR UPDATES</p><h1>Notifications</h1><p>Friend activity, messages, learning reminders and important account updates.</p></div>
+      <div><p class="notification-eyebrow">YOUR UPDATES</p><h1>Notifications</h1><p>Learning reminders, announcements and important account updates.</p></div>
       <div class="notification-heading-actions"><button id="mark-all-read" class="notification-secondary-button" type="button">Mark all as read</button></div>
     </header>
     <section id="notification-admin" class="notification-admin-card" hidden aria-labelledby="admin-notification-title">
@@ -41,21 +38,12 @@
         <button class="notification-primary-button" type="submit" id="send-announcement">Publish notification</button>
       </form>
     </section>
-    <div class="preproom-notification-filters" role="group" aria-label="Notification filters"><button type="button" class="active" data-notification-filter="all">All</button><button type="button" data-notification-filter="likes">Likes</button><button type="button" data-notification-filter="comments">Comments</button><button type="button" data-notification-filter="shares">Shares</button><button type="button" data-notification-filter="friends">Friends</button><button type="button" data-notification-filter="messages">Messages</button></div>
     <div class="notification-list-toolbar"><span id="notification-count">Loading notifications…</span><button id="refresh-notifications" type="button">Refresh</button></div>
     <section id="notification-list" class="notification-list" aria-live="polite" aria-busy="true">
       <div class="notification-loading">Loading your notifications…</div>
     </section>
   </main>
-  <nav class="preproom-page-nav" aria-label="Preproom navigation">
-    <a href="community.html#feed"><svg class="social-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg><small>Home</small></a>
-    <a href="community.html#people"><svg class="social-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 5a3.5 3.5 0 0 1 0 7M17 14a5.5 5.5 0 0 1 4.5 5.5"/></svg><small>Friends</small></a>
-    <a href="social-create.html"><svg class="social-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><small>Create</small></a>
-    <a href="community.html#messages"><svg class="social-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4zM8 9h8"/></svg><small>Messages</small></a>
-    <a href="community.html#profile"><svg class="social-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><small>Profile</small></a>
-  </nav>
   <script src="notifications.js"></script>
-  <script src="preproom-ui.js" defer></script>
   <script src="global-navigation.js"></script>
 </body>
 </html>

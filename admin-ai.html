@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("academic-tracker-theme") === "dark" ? "dark" : "light"; } catch (_) { document.documentElement.dataset.theme = "light"; }</script><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B0812"><link rel="stylesheet" href="ai-learning.css">
-  <title>AI Service Status · Academic Tracker</title>
+  <script>document.documentElement.dataset.theme="dark";</script><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0812"><link rel="stylesheet" href="ai-learning.css">
+  <title>AI Service Status · Study Tracer</title>
   <style>
     .admin-wrap{max-width:850px;margin:54px auto;padding:0 22px}.admin-card{background:#0D1B35;border:1px solid rgba(163,170,221,.15);border-radius:18px;padding:26px}.admin-card h1{font-size:32px;letter-spacing:-.04em;margin:8px 0}.admin-card>p{color:#a0a6c2}.status-row{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid rgba(163,170,221,.15)}.status-row:last-of-type{border:0}.status-row span{color:#a0a6c2}.status-value{font-weight:750}.status-value.good{color:#b69cff}.status-value.bad{color:#ffaaa5}.setup-note{background:#14264A;border:1px solid rgba(163,170,221,.15);border-radius:12px;padding:16px;margin-top:24px;color:#d5d8ed;font-size:13px;white-space:pre-wrap}.admin-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.admin-actions a,.admin-actions button{padding:10px 13px;border-radius:10px;border:1px solid rgba(163,170,221,.2);background:#1B2C50;color:#f5f5ff;cursor:pointer}.admin-error{color:#ffaaa5}.usage-card{margin-top:18px;background:#0D1B35;border:1px solid rgba(163,170,221,.15);border-radius:18px;padding:22px}.usage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.usage-list{display:grid;gap:10px;margin-top:16px}.usage-item{padding:14px;border:1px solid rgba(163,170,221,.15);border-radius:12px;background:#09162b}.usage-item strong{display:block;color:#f5f5ff;overflow-wrap:anywhere}.usage-meta{margin-top:6px;color:#a0a6c2;font-size:12px;line-height:1.6}.usage-empty{color:#a0a6c2;font-size:13px}.usage-refresh{padding:9px 12px;border-radius:9px;border:1px solid rgba(163,170,221,.2);background:#1B2C50;color:#f5f5ff;cursor:pointer}
   </style>
@@ -12,13 +12,12 @@
 <link rel="stylesheet" href="site-design-system.css">  <link rel="stylesheet" href="premium-theme.css">
   <script src="icon-system.js" defer></script>
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="global-light-mode.css" data-global-light-mode>
   <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
   <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
   <script src="global-theme.js" data-global-theme defer></script>
 </head>
 <body>
-  <header class="ai-topbar"><a class="ai-brand" href="dashboard.html"><span class="ai-brand-mark">A</span><span>Academic <span>Tracker</span></span></a><nav><a href="ai-learning.html">AI learning</a><a href="admin-support.html">Support inbox</a><button id="signout" type="button">Sign out</button></nav></header>
+  <header class="ai-topbar"><a class="ai-brand" href="dashboard.html"><span class="ai-brand-mark">S</span><span>Study <span>Tracer</span></span></a><nav><a href="ai-learning.html">AI learning</a><a href="admin-support.html">Support inbox</a><button id="signout" type="button">Sign out</button></nav></header>
   <main class="admin-wrap">
     <div class="eyebrow"><span class="eyebrow-dot"></span> ADMINISTRATOR TOOLS</div>
     <section class="admin-card">

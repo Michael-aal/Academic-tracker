@@ -140,9 +140,9 @@ router.get("/export", async (req, res, next) => {
       })
     ]);
     res.set("Cache-Control", "private, no-store");
-    res.set("Content-Disposition", 'attachment; filename="academic-tracker-account-export.json"');
+    res.set("Content-Disposition", 'attachment; filename="study-tracer-account-export.json"');
     res.json({
-      app: "Academic Tracker",
+      app: "Study Tracer",
       exportVersion: 2,
       exportedAt: new Date().toISOString(),
       user,

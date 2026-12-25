@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("academic-tracker-theme") === "dark" ? "dark" : "light"; } catch (_) { document.documentElement.dataset.theme = "light"; }</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B0812"><title>Study Planner · Academic Tracker</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="visual-refresh.css"><link rel="stylesheet" href="site-design-system.css"><link rel="stylesheet" href="premium-theme.css"><link rel="stylesheet" href="study-tools.css"><link rel="stylesheet" href="study-planner-import.css"><link rel="stylesheet" href="global-navigation.css">  <link rel="stylesheet" href="global-light-mode.css" data-global-light-mode>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+  <script>document.documentElement.dataset.theme="dark";</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0812"><title>Study Planner · Study Tracer</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="visual-refresh.css"><link rel="stylesheet" href="site-design-system.css"><link rel="stylesheet" href="premium-theme.css"><link rel="stylesheet" href="study-tools.css"><link rel="stylesheet" href="study-planner-import.css"><link rel="stylesheet" href="global-navigation.css">
   <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
   <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
   <script src="global-theme.js" data-global-theme defer></script>
@@ -38,7 +38,7 @@
 <p id="planner-message" class="tool-status" role="status"></p>
 </form></section>
 <section class="tool-card planner-sessions-card"><div class="planner-card-heading"><div><span class="tool-eyebrow">YOUR SCHEDULE</span><h2>Upcoming sessions</h2><p>Sessions are saved on this device and account browser.</p></div><button id="enable-notifications" type="button" class="secondary-tool-button">Enable reminders</button></div>
-<div class="notification-note" id="notification-note">Allow notifications to receive reminders while Academic Tracker is open. Browser reminders may not fire if the site is closed or your device restricts background activity.</div>
+<div class="notification-note" id="notification-note">Allow notifications to receive reminders while Study Tracer is open. Browser reminders may not fire if the site is closed or your device restricts background activity.</div>
 <div class="planner-filters"><button type="button" data-planner-filter="upcoming" class="active">Upcoming</button><button type="button" data-planner-filter="all">All sessions</button><button type="button" data-planner-filter="completed">Completed</button></div>
 <div id="planner-session-list" class="planner-session-list"></div></section>
 </section><p class="tool-disclaimer">Reminder delivery depends on browser permission, device settings, and whether the app can run. For dependable reminders when the site is closed, server-backed push scheduling is needed.</p>

@@ -1,4 +1,4 @@
-name: Academic Tracker backend checks
+name: Study Tracer backend checks
 
 on:
   push:
@@ -9,110 +9,14 @@ on:
       - "*.css"
       - "*.js"
       - "assets/**"
-      - "global-theme.js"
-      - "global-navigation.js"
-      - "universal-notes.js"
-      - "universal-notes.css"
-      - "study-track-dark-overhaul.css"
-      - "quiz-page.css"
-      - "quiz.html"
-      - "auth.css"
-      - "register.html"
-      - "login.html"
-      - "landing-redesign.css"
-      - "landing.css"
-      - "index.html"
-      - "calculator-engine.js"
-      - "calculator.js"
-      - "ai-learning.js"
-      - "quiz-page.js"
-      - "ai-navigation.js"
-      - "ai-tool-pages.css"
-      - "premium-theme.css"
-      - "theme-page-overrides.css"
-      - "ai-learning.css"
-      - "ai-tutor-workspace.css"
-      - "notifications.html"
-      - "notifications.css"
-      - "notifications.js"
-      - "community.html"
-      - "community.css"
-      - "community.js"
-      - "preproom-ui.js"
-      - "preproom-ui.css"
-      - "community-chat-media.js"
-      - "social-create.html"
-      - "social-create.js"
-      - "community-admin.html"
-      - "community-admin.css"
-      - "community-admin.js"
-      - "global-navigation.css"
-      - "ai-learning.html"
-      - "ai-tutor.html"
-      - "ai-quiz-setup.html"
-      - "notes-summary.html"
-      - "study-plan.html"
-      - "english-studio.html"
-      - "english-studio.css"
-      - "english-studio.js"
-      - "level-up.html"
-      - "level-up.css"
-      - "level-up.js"
-      - "exam-simulator.html"
-      - "exam-simulator.js"
-      - "notes-workspace.js"
-      - "memory-mastery.js"
-      - "study-planner.js"
-      - "notes-summary.js"
       - ".github/workflows/backend-check.yml"
   pull_request:
     paths:
       - "backend/**"
-      - "global-theme.js"
-      - "global-navigation.js"
-      - "universal-notes.js"
-      - "universal-notes.css"
-      - "study-track-dark-overhaul.css"
-      - "index.html"
-      - "landing.css"
-      - "landing-redesign.css"
-      - "login.html"
-      - "register.html"
-      - "auth.css"
-      - "quiz.html"
-      - "quiz-page.css"
-      - "premium-theme.css"
-      - "calculator-engine.js"
-      - "calculator.js"
-      - "ai-learning.js"
-      - "quiz-page.js"
-      - "ai-navigation.js"
-      - "ai-tool-pages.css"
-      - "ai-learning.html"
-      - "ai-tutor.html"
-      - "ai-quiz-setup.html"
-      - "notes-summary.html"
-      - "study-plan.html"
-      - "english-studio.html"
-      - "english-studio.css"
-      - "english-studio.js"
-      - "level-up.html"
-      - "level-up.css"
-      - "level-up.js"
-      - "exam-simulator.html"
-      - "exam-simulator.js"
-      - "sw.js"
-      - "community.html"
-      - "community.css"
-      - "community.js"
-      - "preproom-ui.js"
-      - "preproom-ui.css"
-      - "community-chat-media.js"
-      - "social-create.html"
-      - "social-create.js"
-      - "community-admin.html"
-      - "community-admin.css"
-      - "community-admin.js"
+      - "*.html"
+      - "*.css"
+      - "*.js"
+      - "assets/**"
       - ".github/workflows/backend-check.yml"
   workflow_dispatch:
 
@@ -150,7 +54,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Validate Prisma schema
-        run: node --check src/routes/user-data.js && node --check src/routes/account.js && node --check src/middleware/auth.js && node --check src/routes/auth.js && node --check ../auth.js && node --check src/routes/notifications.js && node --check src/routes/community.js && node --check src/routes/challenges.js && node --check src/routes/learning.js && node --check src/learning-content.js && node --check src/routes/ai.js && node --check src/ai-quota.js && node --check src/app.js && node --check src/routes/university.js && npx prisma validate
+        run: node --check src/routes/user-data.js && node --check src/routes/account.js && node --check src/middleware/auth.js && node --check src/routes/auth.js && node --check ../auth.js && node --check src/routes/notifications.js && node --check src/routes/community.js && node --check src/routes/learning.js && node --check src/learning-content.js && node --check src/routes/ai.js && node --check src/ai-quota.js && node --check src/app.js && node --check src/routes/university.js && npx prisma validate
       - name: Generate Prisma client
         run: npx prisma generate
       - name: Apply migrations to a clean PostgreSQL database
@@ -194,5 +98,5 @@ jobs:
               raise SystemExit(1)
           print("All local script and link assets referenced by root HTML pages exist.")
           PY
-      - name: Check calculator and AI learning JavaScript syntax
-        run: node --check ../calculator-engine.js && node --check ../calculator.js && node --check ../app.js && node --check ../ai-learning.js && node --check ../ai-tutor-ui.js && node --check ../ai-tutor-response-scroll.js && node --check ../challenge.js && node --check ../quiz-page.js && node --check ../ai-navigation.js && node --check ../educational-videos.js && node --check ../study-planner.js && node --check ../memory-mastery.js && node --check ../notes-summary.js && node --check ../global-theme.js && node --check ../global-navigation.js && node --check ../notifications.js && node --check ../english-studio.js && node --check ../level-up.js && node --check ../exam-simulator.js && node --check ../sw.js && node --check ../notes-workspace.js && node --check ../universal-notes.js && node --check ../account-data.js && node --check ../profile.js && node --check ../community.js && node --check ../preproom-ui.js && node --check ../community-chat-media.js && node --check ../social-create.js && node --check ../community-admin.js
+      - name: Check frontend JavaScript syntax
+        run: node --check ../app.js && node --check ../ai-learning.js && node --check ../ai-tutor-ui.js && node --check ../ai-tutor-response-scroll.js && node --check ../quiz-page.js && node --check ../ai-navigation.js && node --check ../educational-videos.js && node --check ../study-planner.js && node --check ../memory-mastery.js && node --check ../notes-summary.js && node --check ../global-theme.js && node --check ../global-navigation.js && node --check ../notifications.js && node --check ../english-studio.js && node --check ../level-up.js && node --check ../exam-simulator.js && node --check ../sw.js && node --check ../notes-workspace.js && node --check ../universal-notes.js && node --check ../account-data.js && node --check ../profile.js && node --check ../landing.js && node --check ../pwa-install.js && node --check ../responsive-navbar.js

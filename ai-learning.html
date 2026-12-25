@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("academic-tracker-theme") === "dark" ? "dark" : "light"; } catch (_) { document.documentElement.dataset.theme = "light"; }</script>
+  <script>document.documentElement.dataset.theme="dark";</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B0812">
-  <meta name="description" content="Choose an AI-powered study tool in Academic Tracker.">
+  <meta name="theme-color" content="#0b0812">
+  <meta name="description" content="Choose an AI-powered study tool in Study Tracer.">
   <link rel="stylesheet" href="ai-learning.css">
   <link rel="stylesheet" href="visual-refresh.css">
   <link rel="stylesheet" href="site-design-system.css">
@@ -13,9 +13,8 @@
   <link rel="stylesheet" href="ai-tool-pages.css">
   <script src="icon-system.js" defer></script>
   <script src="ai-navigation.js" defer></script>
-  <title>AI Learning · Academic Tracker</title>
+  <title>AI Learning · Study Tracer</title>
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="global-light-mode.css" data-global-light-mode>
   <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
   <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
   <script src="global-theme.js" data-global-theme defer></script>
@@ -23,11 +22,11 @@
 <body class="ai-hub-page">
   <div class="ai-shell">
     <header class="ai-topbar">
-      <a class="ai-brand" href="dashboard.html"><span class="ai-brand-mark">A</span><span>Academic <span>Tracker</span></span></a>
+      <a class="ai-brand" href="dashboard.html"><span class="ai-brand-mark">S</span><span>Study <span>Tracer</span></span></a>
       <nav class="ai-global-nav" aria-label="Main navigation">
         <a href="dashboard.html">My tracker</a><a class="current" href="ai-learning.html">AI Learning</a><a href="profile.html">Profile</a>
         <div class="ai-more-wrap"><button id="ai-more-toggle" type="button" aria-expanded="false" aria-controls="ai-more-menu">More <span aria-hidden="true">⌄</span></button><div class="ai-more-menu" id="ai-more-menu" hidden>
-          <a href="english-studio.html">English Learning Studio</a><a href="level-up.html">My learning level</a><a href="exam-simulator.html">Exam Simulator</a><a href="memory-mastery.html">Memory Mastery</a><a href="educational-videos.html">Educational videos</a><a href="calculator.html">Calculator</a><a href="support.html">Messages</a>
+          <a href="english-studio.html">English Learning Studio</a><a href="level-up.html">My learning level</a><a href="exam-simulator.html">Exam Simulator</a><a href="memory-mastery.html">Memory Mastery</a><a href="educational-videos.html">Educational videos</a><a href="support.html">Messages</a>
         </div></div>
         <button id="signout" type="button">Sign out</button>
       </nav>
@@ -35,7 +34,7 @@
       <div class="ai-mobile-menu" id="ai-mobile-menu" hidden>
         <a href="dashboard.html">My tracker</a><a href="ai-learning.html">AI Learning home</a><a href="profile.html">Profile</a>
         <a href="english-studio.html">English Learning Studio</a><a href="level-up.html">My learning level</a><a href="exam-simulator.html">Exam Simulator</a>
-        <a href="memory-mastery.html">Memory Mastery</a><a href="educational-videos.html">Educational videos</a><a href="calculator.html">Calculator</a><a href="support.html">Messages</a><button id="mobile-signout" type="button">Sign out</button>
+        <a href="memory-mastery.html">Memory Mastery</a><a href="educational-videos.html">Educational videos</a><a href="support.html">Messages</a><button id="mobile-signout" type="button">Sign out</button>
       </div>
     </header>
     <main class="ai-hub-main">
@@ -54,7 +53,7 @@
         <a class="ai-tool-card" href="study-plan.html"><span class="ai-tool-card-icon">◷</span><span class="ai-tool-card-label">ORGANIZE</span><h2>Study Planner</h2><p>Plan manageable study sessions around your subjects and deadlines.</p><span class="ai-tool-card-link">Create a plan</span></a>
       </section>
       <section class="ai-hub-extras"><div><span class="ai-tool-card-icon">◎</span><div><strong>Memory Mastery</strong><p>Practise active recall and spaced review.</p></div><a href="memory-mastery.html">Open</a></div><div><span class="ai-tool-card-icon">▷</span><div><strong>Educational Videos</strong><p>Explore lessons and video resources.</p></div><a href="educational-videos.html">Browse</a></div></section>
-      <footer>Academic Tracker · AI-assisted learning, built around your progress.</footer>
+      <footer>Study Tracer · AI-assisted learning, built around your progress.</footer>
     </main>
   </div>
   <script src="global-navigation.js"></script>

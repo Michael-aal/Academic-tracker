@@ -1,6 +1,6 @@
 "use strict";
 
-console.log("[startup] Academic Tracker API booting.", {
+console.log("[startup] Study Tracer API booting.", {
   node: process.version,
   environment: process.env.NODE_ENV || "development"
 });
@@ -17,7 +17,7 @@ try {
 
   const port = Number(process.env.PORT) || 4000;
   const server = app.listen(port, "0.0.0.0", () => {
-    console.log(`Academic Tracker API listening on port ${port}`);
+    console.log(`Study Tracer API listening on port ${port}`);
   });
 
   server.on("error", (error) => {

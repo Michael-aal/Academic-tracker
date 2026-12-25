@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0B0812">
-  <meta name="description" content="Academic Tracker administrator dashboard.">
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem("academic-tracker-theme")==="dark"?"dark":"light"}catch(_){document.documentElement.dataset.theme="light"}</script>
+  <meta name="theme-color" content="#0b0812">
+  <meta name="description" content="Study Tracer administrator dashboard.">
+  <script>document.documentElement.dataset.theme="dark";</script>
   <link rel="stylesheet" href="visual-refresh.css">
   <link rel="stylesheet" href="site-design-system.css">
   <link rel="stylesheet" href="premium-theme.css">
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="global-light-mode.css" data-global-light-mode>
   <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
   <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
   <script src="global-theme.js" data-global-theme defer></script>
-  <title>Admin overview · Academic Tracker</title>
+  <title>Admin overview · Study Tracer</title>
   <style>
     *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--page-bg,#0b0812);color:var(--text-primary,#f7f4ff);font-family:Inter,system-ui,sans-serif}
     .admin-wrap{width:min(1120px,calc(100% - 32px));margin:38px auto 70px}
@@ -36,8 +35,8 @@
 <body>
   <main class="admin-wrap">
     <header class="top">
-      <a class="brand" href="admin-dashboard.html"><span class="brand-mark">A</span>Academic Tracker <span class="eyebrow">ADMIN</span></a>
-      <div class="top-actions"><a href="dashboard.html">Student view</a><button id="signout" type="button">Sign out</button></div>
+      <a class="brand" href="admin-dashboard.html"><span class="brand-mark">S</span>Study Tracer <span class="eyebrow">ADMIN</span></a>
+      <div class="top-actions"><button id="signout" type="button">Sign out</button></div>
     </header>
     <section class="intro">
       <div class="eyebrow">ADMINISTRATION</div>
@@ -51,9 +50,8 @@
     </section>
     <h2 class="section-title">Administration tools</h2>
     <section class="modules">
-      <a class="module" href="admin-support.html"><span class="module-icon">✉</span><span><h3>Support inbox</h3><p>Read and reply to individual student conversations.</p></span><span class="arrow">›</span></a>
-      <a class="module" href="admin-ai.html"><span class="module-icon">✦</span><span><h3>AI service & usage</h3><p>Review provider status, configuration and recorded usage.</p></span><span class="arrow">›</span></a>
-      <a class="module" href="admin-support.html"><span class="module-icon">♙</span><span><h3>User accounts</h3><p>Browse registered accounts and open a user's support thread.</p></span><span class="arrow">›</span></a>
+      <a class="module" href="admin-support.html"><span class="module-icon">✉</span><span><h3>Support inbox &amp; users</h3><p>Browse registered accounts and reply to individual student conversations.</p></span><span class="arrow">›</span></a>
+      <a class="module" href="admin-ai.html"><span class="module-icon">✦</span><span><h3>AI service &amp; usage</h3><p>Review provider status, configuration and recorded usage.</p></span><span class="arrow">›</span></a>
       <a class="module" href="dashboard.html"><span class="module-icon">⌂</span><span><h3>Open student experience</h3><p>Return to the regular learning dashboard.</p></span><span class="arrow">›</span></a>
     </section>
     <p id="status" role="status">Verifying administrator access…</p>

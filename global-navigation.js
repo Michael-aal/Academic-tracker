@@ -1,13 +1,12 @@
-/* Shared navigation for all Academic Tracker app routes. */
+/* Shared navigation for all Study Tracer app routes. */
 (() => {
   "use strict";
-  // Apply the saved appearance before shared navigation and page widgets render.
-  try { document.documentElement.dataset.theme = localStorage.getItem("academic-tracker-theme") === "dark" ? "dark" : "light"; } catch (_) { document.documentElement.dataset.theme = "light"; }
+  // Enforce dark mode exclusively across all Study Tracer routes.
+  document.documentElement.dataset.theme = "dark";
+  document.documentElement.style.colorScheme = "dark";
   if (document.body.classList.contains("at-has-global-navigation")) return;
   const initialFile = location.pathname.split("/").pop() || "dashboard.html";
   if (initialFile === "login.html" || initialFile === "register.html") return;
-  // Social Media is a separate app surface with its own navigation shell.
-  if (document.body.classList.contains("social-media-page") || document.documentElement.classList.contains("preproom-notifications-context")) return;
   document.body.classList.add("at-has-global-navigation");
 
   const routes = [
@@ -16,22 +15,19 @@
     ["Scores","dashboard.html?view=scores","scores"],
     ["Reports","dashboard.html?view=reports","reports"],
     ["Focus Shield","dashboard.html?view=focus","focus"],
-    ["Calculator","calculator.html","calculator"],
     ["AI Learning","ai-learning.html","learn"],
-    ["English Studio","english-studio.html","learn"],
-    ["Level Up","level-up.html","more"],
-    ["Notifications","notifications.html?source=tracker","notifications"],
     ["AI Tutor","ai-tutor.html","tutor"],
     ["AI Quiz","ai-quiz-setup.html","quiz"],
-    ["Educational Videos","educational-videos.html","videos"],
+    ["Exam Simulator","exam-simulator.html","quiz"],
+    ["English Studio","english-studio.html","learn"],
     ["Memory Mastery","memory-mastery.html","memory"],
+    ["Educational Videos","educational-videos.html","videos"],
     ["Study Planner","study-plan.html","planner"],
     ["My Notes","notes.html","notes"],
     ["Notes Summary","notes-summary.html","notes"],
+    ["Level Up","level-up.html","more"],
     ["University Dashboard","university-dashboard.html","university"],
-    ["Profile","profile.html","user"],
-    ["Social Media","social-media.html","users"],
-    ["Social Media Messages","social-media.html#messages","support"],
+    ["Notifications","notifications.html?source=tracker","notifications"],
     ["Support & Messages","support.html","support"]
   ];
   const account = (() => { try { return JSON.parse(localStorage.getItem("academic-tracker-user") || "{}"); } catch { return {}; } })();
@@ -51,7 +47,6 @@
     focus:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
     menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
     user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-    calculator:'<rect x="4" y="2" width="16" height="20" rx="2"/><rect x="8" y="6" width="8" height="4" rx="1"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
     learn:'<path d="M12 18V5"/><path d="M15 13a4 4 0 0 1-3-4 4 4 0 0 1-3 4"/><path d="M18 7a3 3 0 0 0-6-2 3 3 0 0 0-6 2 3 3 0 0 0-1 5 3 3 0 0 0 2 5 3 3 0 0 0 5 2 3 3 0 0 0 5-2 3 3 0 0 0 2-5 3 3 0 0 0-1-5Z"/>',
     quiz:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h3"/>',
     subjects:'<path d="M4 5h16M4 12h16M4 19h16"/><circle cx="7" cy="5" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="7" cy="19" r="1"/>',
@@ -73,13 +68,14 @@
   const file = location.pathname.split("/").pop() || "dashboard.html";
   if (file.startsWith("admin-")) routes.push(["Admin AI","admin-ai.html","more"],["Admin setup","admin-setup.html","more"],["Admin support","admin-support.html","more"]);
   const authPage = file === "login.html" || file === "register.html";
-  const currentTitle = (document.title || "Academic Tracker").replace(/^Academic Tracker\s*[·|—-]\s*/i, "").replace(/\s*[·|—-]\s*Academic Tracker.*$/i, "").trim() || "Workspace";
+  const brandMarkSvg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 9.5 10.5 13.5 13 20 6.5"/><circle cx="20" cy="6.5" r="1.4" fill="currentColor" stroke="none"/></svg>';
+  const currentTitle = (document.title || "Study Tracer").replace(/^(?:Study Tracer|Academic Tracker)\s*[·|—-]\s*/i, "").replace(/\s*[·|—-]\s*(?:Study Tracer|Academic Tracker).*$/i, "").trim() || "Workspace";
   const header = document.createElement("header");
   header.className = "at-global-header";
-  header.setAttribute("aria-label","Academic Tracker navigation");
+  header.setAttribute("aria-label","Study Tracer navigation");
   header.innerHTML = `
-    <a class="at-nav-brand" href="${isHigherTrack ? "university-dashboard.html" : "dashboard.html"}" aria-label="Academic Tracker home">
-      <span class="at-nav-brand-mark" aria-hidden="true">A</span><span class="at-nav-brand-name">Academic <span>Tracker</span></span>
+    <a class="at-nav-brand" href="${isHigherTrack ? "university-dashboard.html" : "dashboard.html"}" aria-label="Study Tracer home">
+      <span class="at-nav-brand-mark" aria-hidden="true">${brandMarkSvg}</span><span class="at-nav-brand-name">Study <span>Tracer</span></span>
     </a>
     <p class="at-nav-page-title" aria-current="page"></p>
     <div class="at-nav-actions">
@@ -122,7 +118,7 @@
   bottom.setAttribute("aria-label","Primary mobile navigation");
   bottom.innerHTML = `
     <a href="${isHigherTrack ? "university-dashboard.html" : "dashboard.html"}" data-at-bottom="home">${icon("home")}<span class="at-nav-label">Home</span></a>
-    <a href="calculator.html" data-at-bottom="calculator">${icon("calculator")}<span class="at-nav-label">Calculator</span></a>
+    <a href="study-plan.html" data-at-bottom="planner">${icon("planner")}<span class="at-nav-label">Planner</span></a>
     <a href="ai-learning.html" data-at-bottom="learn">${icon("learn")}<span class="at-nav-label">AI Learn</span></a>
     <a href="ai-quiz-setup.html" data-at-bottom="quiz">${icon("quiz")}<span class="at-nav-label">Quiz</span></a>
     <button type="button" id="at-nav-more-toggle" data-at-bottom="more" aria-label="Open more pages" aria-expanded="false" aria-controls="at-nav-menu">${icon("more")}<span class="at-nav-label">More</span></button>`;
@@ -276,7 +272,7 @@
   const currentView = new URLSearchParams(location.search).get("view");
   const normalizedFile = file === "ai-tutor.html" ? "ai-learning.html" : file === "quiz.html" ? "ai-quiz-setup.html" : file;
   const bottomTarget = (normalizedFile === "dashboard.html" || (isHigherTrack && normalizedFile === "university-dashboard.html")) ? "home" :
-    normalizedFile === "calculator.html" ? "calculator" :
+    normalizedFile === "study-plan.html" ? "planner" :
     normalizedFile === "ai-learning.html" ? "learn" :
     normalizedFile === "ai-quiz-setup.html" ? "quiz" : "more";
   bottom.querySelectorAll("[data-at-bottom]").forEach(el => {

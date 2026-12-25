@@ -1,18 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("academic-tracker-theme") === "dark" ? "dark" : "light"; } catch (_) { document.documentElement.dataset.theme = "light"; }</script>
+  <script>document.documentElement.dataset.theme="dark";</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B0812">
+  <meta name="theme-color" content="#0b0812">
   <meta name="description" content="Build lasting memory with active recall, spaced repetition, and practice.">
   <link rel="stylesheet" href="memory-mastery.css">
-  <title>Memory Mastery · Academic Tracker</title>
+  <title>Memory Mastery · Study Tracer</title>
   <link rel="stylesheet" href="visual-refresh.css">
 <link rel="stylesheet" href="site-design-system.css">  <link rel="stylesheet" href="premium-theme.css">
   <script src="icon-system.js" defer></script>
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="global-light-mode.css" data-global-light-mode>
   <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
   <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
   <script src="global-theme.js" data-global-theme defer></script>
@@ -20,7 +19,7 @@
 <body>
   <div class="mm-shell">
     <header class="mm-topbar">
-      <a class="mm-brand" href="dashboard.html"><span class="mm-brand-mark">A</span><span>Academic <span>Tracker</span></span></a>
+      <a class="mm-brand" href="dashboard.html"><span class="mm-brand-mark">A</span><span>Study <span>Tracer</span></span></a>
       <nav><a href="dashboard.html">My tracker</a><a href="ai-learning.html">AI learning</a><button id="signout" type="button">Sign out</button></nav>
     </header>
     <main>

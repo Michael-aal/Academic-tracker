@@ -160,11 +160,6 @@ html[data-theme="dark"] .at-install-help-panel {
   -webkit-backdrop-filter: blur(26px) saturate(155%);
   backdrop-filter: blur(26px) saturate(155%);
 }
-html[data-theme="light"] .at-install-banner,
-html[data-theme="light"] .at-install-help-panel {
-  color: #35224f;
-  background: rgba(255,255,255,.80);
-}
 @supports not ((backdrop-filter: blur(1px))) {
   .at-install-banner, .at-install-help-panel { background: #fff; }
   html[data-theme="dark"] .at-install-banner,

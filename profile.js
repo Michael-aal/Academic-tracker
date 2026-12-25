@@ -40,8 +40,8 @@
       avatar.textContent = initials(name);
     }
     $("profile-heading").textContent = name;
-    $("profile-best-subject").textContent = user.socialProfile?.bestSubject || "Add your best subject in Social Media";
-    $("profile-bio").textContent = user.socialProfile?.bio || "Add a short bio in Social Media to introduce yourself.";
+    $("profile-best-subject").textContent = user.socialProfile?.bestSubject || "No best subject set yet";
+    $("profile-bio").textContent = user.socialProfile?.bio || "Your study profile";
     $("profile-handle").textContent = handle;
     $("profile-email").textContent = user.email || "";
     $("profile-name").value = name;
@@ -67,8 +67,8 @@
     } else {
       avatar.textContent = initials(currentUser.name);
     }
-    $("profile-best-subject").textContent = data.profile.bestSubject || "Add your best subject in Social Media";
-    $("profile-bio").textContent = data.profile.bio || "Add a short bio in Social Media to introduce yourself.";
+    $("profile-best-subject").textContent = data.profile.bestSubject || "No best subject set yet";
+    $("profile-bio").textContent = data.profile.bio || "Your study profile";
   }
   async function loadProfile() {
     try {
@@ -138,7 +138,7 @@
       const saved = await save.json().catch(() => ({}));
       if (!save.ok) throw new Error(saved.error || "Could not save your profile picture.");
       await loadSocialProfile();
-      message(successBox, "Profile picture updated across your profile and Social Media.", true);
+      message(successBox, "Profile picture updated.", true);
     } catch (error) { message(errorBox, error.message || "Profile picture upload failed."); }
     finally { avatarInput.value = ""; if (label) label.textContent = "Choose photo"; }
   });

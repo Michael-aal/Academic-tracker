@@ -296,8 +296,7 @@ body {
 
 /* Enforced purple-and-white theme: no dark-mode surfaces anywhere in the app. */
 :root,
-html[data-theme="dark"],
-html[data-theme="light"] {
+html[data-theme="dark"]{
   color-scheme: light !important;
   --bg: #ffffff !important;
   --panel: #ffffff !important;
@@ -320,7 +319,6 @@ html[data-theme="light"] {
 }
 html,
 html[data-theme="dark"],
-html[data-theme="light"],
 body {
   color-scheme: light !important;
   background: #ffffff !important;

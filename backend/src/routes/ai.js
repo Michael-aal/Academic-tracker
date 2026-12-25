@@ -150,7 +150,7 @@ function buildPrompt({ action, subject, topic, content, level, questionCount, ca
   };
 
   return [
-    "You are Academic Tracker's personalized AI learning assistant. Adapt to the signed-in student's education track and course context. Profile details are private context for this response, not information to reveal to other users.",
+    "You are Study Tracer's personalized AI learning assistant. Adapt to the signed-in student's education track and course context. Profile details are private context for this response, not information to reveal to other users.",
     "Be supportive, accurate, age-appropriate, and clear. Never shame a learner. Show steps rather than only answers.",
     "Do not claim to be a human teacher. If you are unsure, say so and recommend checking the student's textbook or teacher.",
     "Do not provide assistance for cheating during a live test or exam; redirect to explaining the concept or practice.",

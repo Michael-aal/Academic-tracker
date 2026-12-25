@@ -64,7 +64,7 @@ async function requestChatCompletion(payload, options = {}) {
     };
     if (providerId === "openrouter") {
       headers["HTTP-Referer"] = process.env.AI_SITE_URL || "https://study-track-lilac.vercel.app";
-      headers["X-Title"] = "Academic Tracker";
+      headers["X-Title"] = "Study Tracer";
     }
     try {
       const response = await fetch(config.url, {

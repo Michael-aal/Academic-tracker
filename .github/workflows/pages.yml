@@ -1,4 +1,4 @@
-name: Deploy Academic Tracker to GitHub Pages
+name: Deploy Study Tracer to GitHub Pages
 
 on:
   push:

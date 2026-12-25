@@ -1,25 +1,22 @@
-# Academic Tracker
+# Study Tracer
 
-A personal, offline-first academic accountability Progressive Web App (PWA).
+A calm, dark-mode-only academic productivity Progressive Web App (PWA) for secondary school and university students.
 
 ## Features
-- Dashboard for current term progress and missing scores.
-- Manage academic years, terms, and subjects.
-- Record CA1, CA2, CA3, and exam scores with configurable maximum marks.
-- Keep target marks separate from actual marks.
-- Subject and term summaries with totals and percentages.
-- IndexedDB local storage and JSON backup/restore.
+- Dashboard for current term progress, targets, and missing scores.
+- University tracker for courses, credit units, semester GPA, and CGPA.
+- Manage academic years, terms, subjects, and configurable assessment weights.
+- AI learning tools: AI Tutor, Quiz Generator, Notes Summary, Exam Simulator, English Studio, Level Up, Study Planner, Memory Mastery, and Educational Videos.
+- Universal notes workspace and private support messaging.
 - Responsive layout with mobile bottom navigation.
-- PWA manifest and service worker for offline use.
+- PWA manifest and service worker for offline-ready access.
+
+## Architecture
+- **Frontend:** Multi-page HTML, CSS, and vanilla JavaScript PWA.
+- **Backend:** Node.js 22, Express, Prisma, and PostgreSQL (`backend/`).
 
 ## Run locally
-Open `index.html` in a local web server. For PWA installation and service-worker support, serve the folder over HTTPS or localhost.
+Serve the repository root over HTTP/HTTPS (for service worker and PWA installation). Backend setup instructions live in `backend/README.md`.
 
-## Data and privacy
-Academic records are stored locally in the browser on the device. Export a JSON backup regularly; clearing browser data may remove local records. No server or account is required.
-
-## Tech
-HTML, CSS, vanilla JavaScript, IndexedDB, Web App Manifest, Service Worker.
-
-## Current scope
-This is a personal tracker, not a school-management system. Scores are editable and reports are calculated from the current saved records.
+## Naming note
+Domain availability and trademark clearance for **Study Tracer** should be verified separately before public commercial launch.

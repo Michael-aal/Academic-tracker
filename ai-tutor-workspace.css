@@ -400,22 +400,3 @@ html[data-theme="dark"] .ai-tutor-page :is(.active,[aria-pressed="true"]){backgr
   .ai-tutor-page .tutor-icon-button,
   .ai-tutor-page .tutor-send-button { flex-basis: 38px; width: 38px; height: 38px; }
 }
-html[data-theme="light"] .ai-tutor-page {
-  --tutor-bg: #FAF8FF;
-  --tutor-panel: #FFFFFF;
-  --tutor-panel-2: #F1EBFC;
-  --tutor-line: #E4DAF2;
-  --tutor-text: #21172D;
-  --tutor-muted: #746681;
-  --tutor-mint: #7C3AED;
-  --tutor-mint-deep: #EEE7FA;
-  background: var(--tutor-bg);
-  color: var(--tutor-text);
-}
-html[data-theme="light"] .ai-tutor-page .ai-topbar {
-  background: rgba(250,248,255,.92);
-  border-bottom-color: var(--tutor-line);
-}
-html[data-theme="light"] .ai-tutor-page .ai-brand,
-html[data-theme="light"] .ai-tutor-page .ai-global-nav a,
-html[data-theme="light"] .ai-tutor-page .ai-global-nav button { color: var(--tutor-text); }

@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("academic-tracker-theme") === "dark" ? "dark" : "light"; } catch (_) { document.documentElement.dataset.theme = "light"; }</script>
+  <script>document.documentElement.dataset.theme="dark";</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B0812">
+  <meta name="theme-color" content="#0b0812">
   <meta name="description" content="Study with an AI tutor, generate revision quizzes, and summarize your own notes.">
   <link rel="stylesheet" href="ai-learning.css">
-  <title>Quiz Generator · Academic Tracker</title>
+  <title>Quiz Generator · Study Tracer</title>
   <link rel="stylesheet" href="visual-refresh.css">
 <link rel="stylesheet" href="site-design-system.css">  <link rel="stylesheet" href="premium-theme.css">
   <link rel="stylesheet" href="ai-tool-pages.css">
   <script src="icon-system.js" defer></script>
   <script src="ai-navigation.js" defer></script>
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="global-light-mode.css" data-global-light-mode>
   <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
   <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
   <script src="global-theme.js" data-global-theme defer></script>
@@ -22,8 +21,8 @@
 <body class="ai-tool-page" data-ai-tool="quiz">
   <div class="ai-shell">
     <header class="ai-topbar">
-      <a class="ai-brand" href="dashboard.html"><span class="ai-brand-mark">A</span><span>Academic <span>Tracker</span></span></a>
-      <nav class="ai-global-nav" aria-label="Main navigation"><a href="dashboard.html">My tracker</a><a href="ai-learning.html">AI Learning</a><a href="profile.html">Profile</a><div class="ai-more-wrap"><button id="ai-more-toggle" type="button" aria-expanded="false" aria-controls="ai-more-menu">More <span aria-hidden="true">⌄</span></button><div class="ai-more-menu" id="ai-more-menu" hidden><a href="memory-mastery.html">Memory Mastery</a><a href="educational-videos.html">Educational videos</a><a href="calculator.html">Calculator</a><a href="support.html">Messages</a></div></div><button id="signout" type="button">Sign out</button></nav><button class="ai-mobile-menu-toggle" id="ai-mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="ai-mobile-menu" aria-label="Open navigation menu">☰</button><div class="ai-mobile-menu" id="ai-mobile-menu" hidden><a href="dashboard.html">My tracker</a><a href="ai-learning.html">AI Learning home</a><a href="profile.html">Profile</a><a href="memory-mastery.html">Memory Mastery</a><a href="educational-videos.html">Educational videos</a><a href="calculator.html">Calculator</a><a href="support.html">Messages</a><button id="mobile-signout" type="button">Sign out</button></div>
+      <a class="ai-brand" href="dashboard.html"><span class="ai-brand-mark">S</span><span>Study <span>Tracer</span></span></a>
+      <nav class="ai-global-nav" aria-label="Main navigation"><a href="dashboard.html">My tracker</a><a href="ai-learning.html">AI Learning</a><a href="profile.html">Profile</a><div class="ai-more-wrap"><button id="ai-more-toggle" type="button" aria-expanded="false" aria-controls="ai-more-menu">More <span aria-hidden="true">⌄</span></button><div class="ai-more-menu" id="ai-more-menu" hidden><a href="memory-mastery.html">Memory Mastery</a><a href="educational-videos.html">Educational videos</a><a href="support.html">Messages</a></div></div><button id="signout" type="button">Sign out</button></nav><button class="ai-mobile-menu-toggle" id="ai-mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="ai-mobile-menu" aria-label="Open navigation menu">☰</button><div class="ai-mobile-menu" id="ai-mobile-menu" hidden><a href="dashboard.html">My tracker</a><a href="ai-learning.html">AI Learning home</a><a href="profile.html">Profile</a><a href="memory-mastery.html">Memory Mastery</a><a href="educational-videos.html">Educational videos</a><a href="support.html">Messages</a><button id="mobile-signout" type="button">Sign out</button></div>
     </header>
     <main>
       <section class="ai-tool-page-hero"><a class="back-link" href="ai-learning.html">← All AI learning tools</a><h1>Quiz Generator</h1><p>Create a multiple-choice quiz, then answer each question on its own dedicated quiz page.</p></section><section class="ai-hero">
@@ -50,7 +49,7 @@
           <div id="notice" class="notice" role="status"></div>
         </section>
       </section>
-      <footer>Academic Tracker · AI-assisted learning, built around your progress.</footer>
+      <footer>Study Tracer · AI-assisted learning, built around your progress.</footer>
     </main>
   </div>
   <script src="ai-learning.js"></script>

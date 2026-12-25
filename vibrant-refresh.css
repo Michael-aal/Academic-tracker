@@ -134,8 +134,7 @@ html[data-theme="dark"] :where(.progress-fill,.calc-key.operator,.calc-key.equal
 html[data-theme="dark"] :where(.brand-icon,.brand-mark,.at-nav-brand-mark,.feature-icon,.step-number,.icon-box,.subject-icon,.tool-icon,.value-icon) { color: #fff !important; background: linear-gradient(145deg,#A78BFA,#6D28D9) !important; }
 html[data-theme="dark"] :where(.nav-link.active,.nav-link:hover,.dropdown-item.active,.dropdown-item:hover,.pathway-tab.active,.answer-option,.tool-choice.active) { background: #302044 !important; color: #fff !important; border-color: #8B5CF6 !important; }
 
-/* Light mode: white canvas, violet structure, dark text only where readability needs it. */
-html[data-theme="light"] {
+/* Light mode: white canvas, violet structure{
   color-scheme: light !important;
   --bg: #FFFFFF !important;
   --panel: #FFFFFF !important;
@@ -153,14 +152,6 @@ html[data-theme="light"] {
   --ui-accent: #7545C8 !important;
   --ui-accent-strong: #5B2BA8 !important;
 }
-html[data-theme="light"] body { background: #FFFFFF !important; color: #261638 !important; }
-html[data-theme="light"] :where(h1,h2,h3,h4,h5,h6,.page-title,.stat-value,.card-title) { color: #261638 !important; }
-html[data-theme="light"] :where(p,.muted,.caption,.meta,.timestamp,small,.helper-text,.description,.stat-foot,.subject-info small) { color: #675779 !important; }
-html[data-theme="light"] :where(.card,.panel,.auth-card,.auth-side,.uni-card,.tool-card,.resource-card,.support-card,.profile-card,.task-picker,.chat-card,.calculator-card,.feature-card,.step-card,.faq-item,.testimonial-card,.stat-card,.cta-panel,.chart-card,.preview-window,.question-card,.quiz-card,.note-card,.planner-card,.summary-card,.flashcard,.chat-container,.tutor-workspace,.modal,.modal-content,.result-panel,.workspace-card,.report-card,.subject-card,.score-card,.study-card,.tool-panel,.learning-card,.video-card,.memory-card,.university-card,.admin-card,.ev-search-panel,.ev-player-panel,.ev-list-panel,.ev-library-panel,.mm-panel,.mm-stat,.uni-stat,.uni-course-row,.uni-result-card) { background-color: #FFFFFF !important; color: #261638 !important; border-color: #E5D9F8 !important; }
-html[data-theme="light"] :where(input,select,textarea,[contenteditable="true"]) { background: #FFFFFF !important; color: #261638 !important; border-color: #D9C9F0 !important; }
-html[data-theme="light"] :where(.dropdown-menu,.navigation-menu,.account-menu,.at-nav-popover,.at-nav-menu,.menu-panel,.popover) { background: #FFFFFF !important; color: #261638 !important; border-color: #E5D9F8 !important; }
-html[data-theme="light"] :where(.secondary,.button-secondary,.icon-button,.menu-trigger,.menu-toggle,.show-password,.at-theme-toggle) { background: #F0E7FF !important; color: #5B2BA8 !important; border-color: #D9C9F0 !important; }
-html[data-theme="light"] :where(.muted,.caption,.meta,.timestamp,.stat-label,.notice,.auth-subtitle,.privacy-note,.side-foot,.field,.eyebrow,.section-kicker,small) { color: #675779 !important; }
 @media (max-width: 700px) {
   :where(button,.button,.btn,input,select,textarea) { min-height: 44px; }
   :where(.card,.panel,.auth-card,.mm-panel,.ev-search-panel,.ev-library-panel) { border-radius: 16px; }
@@ -184,7 +175,6 @@ html[data-theme="dark"] :where(.site-header,.site-footer,.topbar,.compact-topbar
 html[data-theme="dark"] :where(p,.description,.helper-text,.stat-foot,.subject-info small,.mm-review-tip,.mm-form-note,.ev-library-intro,.ev-video-copy span,.ev-video-copy p,.uni-muted,.uni-section-heading p) { color: #C4B5D3 !important; }
 html[data-theme="dark"] :where(.eyebrow,.section-kicker,.section-label,.page-kicker,.focus-kicker,.ev-kicker,.mm-kicker,.uni-kicker,.stat-label) { color: #C4B5FD !important; }
 html[data-theme="dark"] :where(h1,h2,h3,h4,h5,h6,.page-title,.stat-value,.card-title) { color: #F5F3FF !important; }
-html[data-theme="light"] :where(main,section,article,aside,header,footer,nav,form,fieldset,.app-shell,.main,.main-content,.page-shell,.page-content,.content,.workspace,.workspace-main,.site-main,.dashboard-content,.section-wrap,.auth-main,.ai-shell,.quiz-page-shell,.study-tools-shell,.profile-layout,.support-layout,.uni-layout,.container) { background-color: transparent !important; }
 
 .summary-history-list { display: grid; gap: 10px; }
 .summary-history-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 14px; border: 1px solid rgba(167,139,250,.24); border-radius: 14px; background: #171123; }
@@ -192,9 +182,6 @@ html[data-theme="light"] :where(main,section,article,aside,header,footer,nav,for
 .summary-history-item strong { color: #F5F3FF; font-size: 14px; }
 .summary-history-item small { color: #C4B5D3; margin-top: 5px; }
 .summary-history-item p { color: #C4B5D3; font-size: 12px; line-height: 1.6; margin: 8px 0 0; }
-html[data-theme="light"] .summary-history-item { background: #F7F2FF; border-color: #E5D9F8; }
-html[data-theme="light"] .summary-history-item strong { color: #261638; }
-html[data-theme="light"] .summary-history-item small,html[data-theme="light"] .summary-history-item p { color: #675779; }
 @media(max-width:560px) { .summary-history-item { flex-direction: column; } .summary-history-item button { width: 100%; } }
 
 /* Bring older feature-specific panels onto the same palette. */
@@ -209,18 +196,8 @@ html[data-theme="dark"] :where(.planner-session p,.planner-session small,.mm-lib
 html[data-theme="dark"] :where(.planner-session button,.mm-library-card button,.ev-saved-card button) {
   color: #F5F3FF;
 }
-html[data-theme="light"] :where(.planner-session,.planner-form,.planner-import-panel,.study-planner-card,.uni-hero,.uni-add-form,.uni-note,.uni-empty,.ev-saved-card,.mm-flashcard,.mm-empty,.mm-library-card,.focus-panel,.focus-setup-card,.focus-reset-card,.focus-history-card,.summary-history-item,.tutor-message,.chat-message,.message-bubble,.quiz-question-card,.quiz-result-card) {
-  background: #FFFFFF !important;
-  color: #261638 !important;
-  border-color: #E5D9F8 !important;
-}
-html[data-theme="light"] :where(.planner-session p,.planner-session small,.mm-library-card p,.mm-library-meta,.uni-hero p,.uni-note p,.uni-empty,.ev-saved-card span,.focus-panel p,.focus-setup-card p) {
-  color: #675779 !important;
-}
 
 .account-data-panel { margin-top: 18px; padding: 18px; border: 1px solid rgba(167,139,250,.25); border-radius: 16px; background: linear-gradient(145deg,#211832,#171123); }
 .account-data-panel h3 { margin: 0 0 8px; color: #F5F3FF; }
 .account-data-panel .notice { margin: 0 0 14px; }
 #account-export-status { margin-top: 10px; min-height: 1.2em; }
-html[data-theme="light"] .account-data-panel { background: #F7F2FF; border-color: #E5D9F8; }
-html[data-theme="light"] .account-data-panel h3 { color: #261638; }

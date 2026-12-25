@@ -1,17 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("academic-tracker-theme") === "dark" ? "dark" : "light"; } catch (_) { document.documentElement.dataset.theme = "light"; }</script><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B0812">
-  <meta name="description" content="Private messages with Academic Tracker support.">
+  <script>document.documentElement.dataset.theme="dark";</script><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0812">
+  <meta name="description" content="Private messages with Study Tracer support.">
   <link rel="stylesheet" href="support.css">
-  <title>Support inbox · Academic Tracker</title>
+  <title>Support inbox · Study Tracer</title>
   <link rel="stylesheet" href="visual-refresh.css">
 <link rel="stylesheet" href="site-design-system.css">  <link rel="stylesheet" href="premium-theme.css">
   <script src="icon-system.js" defer></script>
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="global-light-mode.css" data-global-light-mode>
   <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
   <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
   <script src="global-theme.js" data-global-theme defer></script>
@@ -19,15 +18,15 @@
 <body data-mode="user">
   <main class="support-shell">
     <header class="support-top">
-      <a class="support-brand" href="dashboard.html"><span class="brand-mark">A</span> Academic Tracker</a>
+      <a class="support-brand" href="dashboard.html"><span class="brand-mark">S</span> Study Tracer</a>
       <a class="back-link" href="dashboard.html">← Back to dashboard</a>
     </header>
     <section class="support-heading">
-      <div><p class="eyebrow">YOUR PRIVATE INBOX</p><h1>Talk to support</h1><p class="muted-copy">Messages here are private to your account and the authorized Academic Tracker admin.</p></div>
+      <div><p class="eyebrow">YOUR PRIVATE INBOX</p><h1>Talk to support</h1><p class="muted-copy">Messages here are private to your account and the authorized Study Tracer admin.</p></div>
       <span class="secure-label">🔒 Private conversation</span>
     </section>
     <section class="chat-card">
-      <div class="chat-header"><div class="avatar">A</div><div class="chat-person"><strong>Academic Tracker Support</strong><span id="chat-subtitle">Usually here to help</span></div><span id="status-pill" class="status-pill">OPEN</span></div>
+      <div class="chat-header"><div class="avatar">A</div><div class="chat-person"><strong>Study Tracer Support</strong><span id="chat-subtitle">Usually here to help</span></div><span id="status-pill" class="status-pill">OPEN</span></div>
       <div id="message-list" class="message-list" aria-live="polite"><p class="empty-state">Loading your conversation…</p></div>
       <form id="message-form" class="message-form"><label class="sr-only" for="message-input">Write a message</label><textarea id="message-input" maxlength="4000" rows="2" placeholder="Tell us what you need help with…" required></textarea><button id="send-button" type="submit">Send message ↗</button></form>
       <p id="notice" class="notice" role="status"></p>

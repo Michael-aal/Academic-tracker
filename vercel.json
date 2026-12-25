@@ -25,27 +25,5 @@
         }
       ]
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/social-media",
-      "destination": "/community.html"
-    },
-    {
-      "source": "/social-media/",
-      "destination": "/community.html"
-    },
-    {
-      "source": "/social-media.html",
-      "destination": "/community.html"
-    },
-    {
-      "source": "/community",
-      "destination": "/community.html"
-    },
-    {
-      "source": "/community/",
-      "destination": "/community.html"
-    }
   ]
 }

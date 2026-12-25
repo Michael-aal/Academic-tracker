@@ -1,21 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("academic-tracker-theme") === "dark" ? "dark" : "light"; } catch (_) { document.documentElement.dataset.theme = "light"; }</script>
+  <script>document.documentElement.dataset.theme="dark";</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B0812">
-  <meta name="description" content="Manage your Academic Tracker profile and account details.">
+  <meta name="theme-color" content="#0b0812">
+  <meta name="description" content="Manage your Study Tracer profile and account details.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="ui-polish.css">
   <link rel="stylesheet" href="profile.css">
-  <title>My profile · Academic Tracker</title>
+  <title>My profile · Study Tracer</title>
   <link rel="stylesheet" href="visual-refresh.css">
 <link rel="stylesheet" href="site-design-system.css">  <link rel="stylesheet" href="premium-theme.css">
   <script src="icon-system.js" defer></script>
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="global-light-mode.css" data-global-light-mode>
   <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
   <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
   <script src="global-theme.js" data-global-theme defer></script>
@@ -23,7 +22,7 @@
 <body class="profile-page">
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Academic<span class="muted"> Tracker</span></span></a>
+      <a class="brand" href="index.html"><span class="brand-mark">S</span><span>Study<span class="muted"> Tracer</span></span></a>
       <nav class="side-nav" aria-label="Main navigation">
         <a class="nav-link" href="dashboard.html">▦ <span>Dashboard</span></a>
         <a class="nav-link" href="dashboard.html#scores">▤ <span>Score entry</span></a>
@@ -71,7 +70,7 @@
           <section class="account-data-panel"><p class="eyebrow">DATA & PRIVACY</p><h3>Your data, in your hands.</h3><p class="notice">Download a private copy of your subjects, scores, university results, study plans, saved lessons, AI learning history, and support messages.</p><button class="button secondary" id="account-export" type="button">Download account data</button><p id="account-export-status" class="notice" role="status"></p></section><section class="account-danger-zone" aria-labelledby="delete-account-title"><p class="eyebrow">DANGER ZONE</p><h3 id="delete-account-title">Delete your account</h3><p class="notice">Permanently remove your account, academic records, saved learning data, and account-linked information. This cannot be undone.</p><button class="button danger-button" id="open-delete-account" type="button">Delete account</button></section><button class="button secondary profile-signout" id="profile-signout" type="button">Sign out</button>
         </aside>
       </div>
-      <footer><span>Small, consistent progress adds up.</span><span>Academic Tracker</span></footer>
+      <footer><span>Small, consistent progress adds up.</span><span>Study Tracer</span></footer>
     </main>
   </div>
 
@@ -81,7 +80,7 @@
         <div><p class="eyebrow">PERMANENT ACTION</p><h2 id="delete-account-dialog-title">Delete your account?</h2></div>
         <button class="dialog-close" id="close-delete-account" type="button" aria-label="Close dialog">×</button>
       </div>
-      <p class="notice">This permanently deletes your profile and all account-owned data from Academic Tracker. Download your data first if you want to keep a copy.</p>
+      <p class="notice">This permanently deletes your profile and all account-owned data from Study Tracer. Download your data first if you want to keep a copy.</p>
       <label class="field" for="delete-account-password">Current password<input id="delete-account-password" name="password" type="password" autocomplete="current-password" required maxlength="72"></label>
       <label class="field" for="delete-account-confirmation">Type <strong>DELETE</strong> to confirm<input id="delete-account-confirmation" name="confirmation" type="text" autocomplete="off" required maxlength="6" spellcheck="false"></label>
       <p id="delete-account-error" class="profile-message error-text" role="alert"></p>

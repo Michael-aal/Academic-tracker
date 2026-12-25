@@ -130,9 +130,6 @@ input:focus,textarea:focus,select:focus{border-color:#8B5CF6!important;box-shado
 .quiz-options select:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
 .quiz-time-label{margin-left:4px}
 .quiz-time-help{flex-basis:100%;margin:0;color:var(--muted,#b8aec9);font-size:11px;line-height:1.5}
-html[data-theme="light"] .quiz-options label{color:#35224f}
-html[data-theme="light"] .quiz-options select{background:#fff;color:#35224f;border-color:#d8c9eb}
-html[data-theme="light"] .quiz-time-help{color:#6c5a83}
 @media(max-width:560px){.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quiz-options label{align-self:end}.quiz-options select{width:100%;min-width:0}.quiz-time-help{grid-column:1/-1}}
 
 

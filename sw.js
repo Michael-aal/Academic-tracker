@@ -1,18 +1,20 @@
-const CACHE_NAME = "academic-tracker-v20";
+const CACHE_NAME = "study-tracer-v1";
 const APP_SHELL = [
-  "./", "./index.html", "./landing.css", "./landing-menu-fix.css", "./landing.js",
+  "./", "./index.html", "./landing-study-tracer.css", "./landing.js",
+  "./assets/hero-study-tracer.jpg", "./assets/tracking-progress.jpg", "./assets/focused-study.jpg",
   "./login.html", "./register.html", "./auth.css", "./auth.js",
   "./dashboard.html", "./dashboard-auth.js",
   "./notifications.html", "./notifications.css", "./notifications.js",
-  "./styles.css", "./ui-polish.css", "./focus.css", "./app.js", "./global-navigation.js", "./vibrant-refresh.css",
+  "./site-design-system.css", "./styles.css", "./ui-polish.css", "./focus.css",
+  "./app.js", "./global-theme.js", "./global-navigation.css", "./global-navigation.js",
+  "./vibrant-refresh.css", "./study-track-dark-overhaul.css",
   "./manifest.webmanifest", "./assets/icon.svg", "./pwa-install.js", "./pwa-install.css",
   "./english-studio.html", "./english-studio.css", "./english-studio.js",
   "./level-up.html", "./level-up.css", "./level-up.js",
-  "./calculator.html", "./calculator.css", "./calculator.js", "./calculator-engine.js",
   "./quiz.html", "./quiz-page.css", "./quiz-page.js",
   "./notes.html", "./notes-workspace.css", "./notes-workspace.js",
   "./notes-summary.html", "./notes-summary.js", "./universal-notes.css", "./universal-notes.js",
-  "./exam-simulator.html", "./exam-simulator.js",
+  "./exam-simulator.html", "./exam-simulator.js"
 ];
 
 self.addEventListener("install", event => {
@@ -58,6 +60,7 @@ self.addEventListener("fetch", event => {
       })
   );
 });
+
 self.addEventListener("notificationclick", event => {
   event.notification.close();
   event.waitUntil((async () => {

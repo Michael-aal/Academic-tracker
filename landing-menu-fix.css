@@ -47,20 +47,8 @@
   cursor: pointer;
 }
 
-/* Light mode: the open mobile menu is a solid white panel, not transparent text. */
-html[data-theme="light"] .site-nav {
+/* Light mode: the open mobile menu is a solid white panel{
   color: #291b42;
-}
-html[data-theme="light"] .site-nav > a:not(.button) {
-  color: #4d3470;
-}
-html[data-theme="light"] .site-nav > a:not(.button):hover {
-  color: #5b2ba8;
-}
-html[data-theme="light"] .at-theme-toggle-landing {
-  background: #ffffff;
-  border-color: #d9c9f5;
-  color: #5b2ba8;
 }
 @media (max-width: 720px) {
   .site-header { gap: 10px; }
@@ -80,11 +68,6 @@ html[data-theme="light"] .at-theme-toggle-landing {
     color: #291b42;
     box-shadow: 0 18px 42px rgba(47, 28, 82, .18);
     z-index: 50;
-  }
-  html[data-theme="light"] .site-nav.open {
-    background: #ffffff;
-    border-color: #d9c9f5;
-    color: #291b42;
   }
   .site-nav.open > a:not(.button) {
     display: flex;
@@ -210,79 +193,12 @@ html[data-theme="light"] .at-theme-toggle-landing {
   .chip-bottom { left: 0; }
 }
 
-/* Light mode: a genuinely light, purple-and-white palette across the landing page. */
-html[data-theme="light"] {
+/* Light mode: a genuinely light{
   color-scheme: light;
   --landing-menu-bg: #ffffff;
   --landing-menu-text: #291b42;
   --landing-menu-border: #e4d9f4;
   --landing-menu-hover: #f1edf7;
-}
-html[data-theme="light"] body {
-  background: radial-gradient(ellipse at 82% 0%, rgba(196,181,253,.18), transparent 34rem), #ffffff !important;
-  color: #291b42 !important;
-}
-html[data-theme="light"] .site-header {
-  background: rgba(255,255,255,.97) !important;
-  border-bottom-color: #eae5f2 !important;
-  color: #291b42 !important;
-  box-shadow: 0 4px 24px rgba(41,27,66,.06);
-}
-html[data-theme="light"] .brand,
-html[data-theme="light"] .site-nav,
-html[data-theme="light"] .site-nav > a:not(.button),
-html[data-theme="light"] .nav-login { color: #4d3470 !important; }
-html[data-theme="light"] .hero {
-  background: radial-gradient(ellipse at 82% 18%, rgba(196,181,253,.14), transparent 36%), #fff !important;
-}
-html[data-theme="light"] .hero h1,
-html[data-theme="light"] .section-intro h2,
-html[data-theme="light"] .why-heading h2,
-html[data-theme="light"] .how-layout h2,
-html[data-theme="light"] .cta-panel h2,
-html[data-theme="light"] .feature-card h3,
-html[data-theme="light"] .why-card h3,
-html[data-theme="light"] .step h3,
-html[data-theme="light"] .pathway-panel h3,
-html[data-theme="light"] .faq-item summary {
-  color: #291b42 !important;
-}
-html[data-theme="light"] .hero-lede,
-html[data-theme="light"] .section-intro > p,
-html[data-theme="light"] .why-heading > p,
-html[data-theme="light"] .feature-card p,
-html[data-theme="light"] .why-card p,
-html[data-theme="light"] .step p,
-html[data-theme="light"] .pathway-panel p,
-html[data-theme="light"] .faq-item p,
-html[data-theme="light"] .trust-row p {
-  color: #625a70 !important;
-}
-html[data-theme="light"] :where(.value-strip, .why-card, .feature-card, .pathway-panel, .step, .faq-item, .cta-panel, .site-footer, .preview-window, .float-chip) {
-  background: #ffffff !important;
-  color: #291b42 !important;
-  border-color: #eae5f2 !important;
-  box-shadow: 0 8px 26px rgba(41,27,66,.045);
-}
-html[data-theme="light"] .how-section,
-html[data-theme="light"] .pathway-panel {
-  background-color: #f7f3fc !important;
-}
-html[data-theme="light"] :where(.value-strip strong, .feature-card h3, .feature-card .score-art b, .preview-window h3, .preview-window strong, .preview-window b, .float-chip strong) {
-  color: #291b42 !important;
-}
-html[data-theme="light"] :where(.value-strip small, .feature-number, .preview-window small, .preview-top, .float-chip small, .site-footer p, .site-footer small) {
-  color: #75698a !important;
-}
-html[data-theme="light"] .gradient-text {
-  background: none !important;
-  color: #7545c8 !important;
-  -webkit-text-fill-color: #7545c8 !important;
-}
-html[data-theme="light"] .at-theme-toggle-landing {
-  background: #ffffff !important;
-  color: #5b2ba8 !important;
-  border-color: #d9c9f5 !important;
 }
 
 /* Dark mode: remove legacy light-mode overrides and keep the brand purple. */

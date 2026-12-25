@@ -358,10 +358,10 @@
     try {
       const account = await apiRequest("/api/account/export");
       const legacyDeviceBackup = await readLegacyBackup();
-      const backup = { app: "Academic Tracker", schemaVersion: 2, exportedAt: new Date().toISOString(), data: state, account, legacyDeviceBackup };
+      const backup = { app: "Study Tracer", schemaVersion: 2, exportedAt: new Date().toISOString(), data: state, account, legacyDeviceBackup };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob), a = document.createElement("a");
-      a.href = url; a.download = "academic-tracker-account-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      a.href = url; a.download = "study-tracer-account-backup-" + new Date().toISOString().slice(0, 10) + ".json";
       a.click(); URL.revokeObjectURL(url);
     } catch (error) {
       alert("Could not export your full account backup. Please check your connection and try again. " + error.message);
@@ -370,7 +370,7 @@
   async function importBackup(file) {
     if(!file) return;
     try { const parsed=JSON.parse(await file.text()), data=parsed.data||parsed;
-      if(!data||!Array.isArray(data.subjects)||typeof data.scores!=="object") throw new Error("This file does not look like an Academic Tracker backup.");
+      if(!data||!Array.isArray(data.subjects)||typeof data.scores!=="object") throw new Error("This file does not look like a Study Tracer backup.");
       if(!confirm("Restore this backup into the account you are currently signed into? Existing account subjects with matching names will be matched; other saved subjects and marks will be merged.")) return;
       if (data.accountUserId && accountUserId() && data.accountUserId !== accountUserId() && !confirm("This backup was created under a different account. Import its tracker records into your current account?")) return;
       state={...defaults(),...data,accountUserId:accountUserId()}; await syncSubjectsFromServer(); await save(); alert("Backup restored and synced to your account.");

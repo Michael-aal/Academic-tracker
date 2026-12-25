@@ -17,7 +17,6 @@ const accountRoutes = require("./routes/account");
 const notificationRoutes = require("./routes/notifications");
 const learningRoutes = require("./routes/learning").router;
 const communityRoutes = require("./routes/community");
-const challengeRoutes = require("./routes/challenges");
 
 const app = express();
 // The API is hosted behind Render's single reverse-proxy hop. Trust only that
@@ -28,7 +27,7 @@ app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
     if (!origin || isAllowedOrigin(origin)) return callback(null, true);
-    return callback(new Error("This website is not allowed to access the Academic Tracker API."));
+    return callback(new Error("This website is not allowed to access the Study Tracer API."));
   },
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization", "Idempotency-Key"]
@@ -57,7 +56,7 @@ app.use("/api", apiLimiter);
 app.use(express.json({ limit: "100kb", verify: (req, _res, buffer) => { req.rawBody = Buffer.from(buffer); } }));
 
 app.get("/", (_req, res) => res.json({
-  name: "Academic Tracker API",
+  name: "Study Tracer API",
   ok: true,
   health: "/api/health"
 }));
@@ -98,7 +97,6 @@ app.use("/api/account", accountRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/learning", learningRoutes);
 app.use("/api/community", communityRoutes);
-app.use("/api/challenges", challengeRoutes);
 
 app.use((_req, res) => res.status(404).json({ error: "Route not found." }));
 

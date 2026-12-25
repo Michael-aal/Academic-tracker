@@ -1,13 +1,13 @@
 {
-  "name": "Academic Tracker",
-  "short_name": "Academics",
-  "description": "Your personal academic workspace for subjects, results, study tools and progress.",
+  "name": "Study Tracer",
+  "short_name": "Study Tracer",
+  "description": "Your calm, dark-mode academic workspace for subjects, results, study planning, and progress.",
   "start_url": "./index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#ffffff",
-  "theme_color": "#6d28d9",
+  "background_color": "#0b0812",
+  "theme_color": "#8b5cf6",
   "categories": [
     "education",
     "productivity"
@@ -53,25 +53,39 @@
           "sizes": "any"
         }
       ]
-    }
-    ,
+    },
     {
       "name": "English Studio",
       "short_name": "English",
       "url": "./english-studio.html",
-      "icons": [{ "src": "assets/icon.svg", "sizes": "any" }]
+      "icons": [
+        {
+          "src": "assets/icon.svg",
+          "sizes": "any"
+        }
+      ]
     },
     {
       "name": "Exam Simulator",
       "short_name": "Exam",
       "url": "./exam-simulator.html",
-      "icons": [{ "src": "assets/icon.svg", "sizes": "any" }]
+      "icons": [
+        {
+          "src": "assets/icon.svg",
+          "sizes": "any"
+        }
+      ]
     },
     {
-      "name": "My learning level",
-      "short_name": "My level",
-      "url": "./level-up.html",
-      "icons": [{ "src": "assets/icon.svg", "sizes": "any" }]
+      "name": "Study Planner",
+      "short_name": "Planner",
+      "url": "./study-plan.html",
+      "icons": [
+        {
+          "src": "assets/icon.svg",
+          "sizes": "any"
+        }
+      ]
     }
   ]
 }

@@ -6,35 +6,18 @@
   if (!token) { window.location.replace("login.html"); return; }
 
   const query = new URLSearchParams(location.search);
-  const context = query.get("source") === "preproom" ? "preproom" : "tracker";
-  document.body.classList.toggle("social-media-page", context === "preproom");
-  document.body.classList.toggle("notification-preproom-context", context === "preproom");
-  document.body.classList.toggle("notification-tracker-context", context === "tracker");
+  const context = "tracker";
+  document.body.classList.add("notification-tracker-context");
   const list = $("notification-list");
   const count = $("notification-count");
-  const filterBar = document.querySelector(".preproom-notification-filters");
-  const preproomNav = document.querySelector(".preproom-page-nav");
   const account = (() => { try { return JSON.parse(localStorage.getItem("academic-tracker-user") || "{}"); } catch { return {}; } })();
   const track = String(account.educationTrack || "").toUpperCase();
   const dashboardPath = ["HIGHER", "UNIVERSITY"].includes(track) ? "university-dashboard.html" : "dashboard.html";
-  const icons = { SOCIAL:"✦", ACADEMIC:"▤", ANNOUNCEMENT:"●", UPDATE:"↗", MAINTENANCE:"⚙" };
+  const icons = { ACADEMIC:"▤", ANNOUNCEMENT:"●", UPDATE:"↗", MAINTENANCE:"⚙" };
   let notifications = [];
-  let activeFilter = "all";
 
   const contextReturn = $("notification-context-return");
-  const academicReturn = $("notification-academic-return");
-  if (context === "preproom") {
-    if (contextReturn) { contextReturn.href = "community.html"; contextReturn.textContent = "← Back to Preproom"; }
-    if (academicReturn) { academicReturn.href = dashboardPath; academicReturn.hidden = false; }
-    if (preproomNav) preproomNav.hidden = false;
-    if (filterBar) filterBar.hidden = false;
-    $("notification-admin").hidden = true;
-  } else {
-    if (contextReturn) { contextReturn.href = dashboardPath; contextReturn.textContent = "← Back to Academic Tracker"; }
-    if (academicReturn) academicReturn.hidden = true;
-    if (preproomNav) preproomNav.hidden = true;
-    if (filterBar) filterBar.hidden = true;
-  }
+  if (contextReturn) { contextReturn.href = dashboardPath; contextReturn.textContent = "← Back to Study Tracer"; }
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   async function request(path, options = {}) {
@@ -56,50 +39,19 @@
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
   }
-  function destinationFor(item) {
-    if (context !== "preproom") return dashboardPath;
-    const metadata = item.metadata && typeof item.metadata === "object" ? item.metadata : {};
-    const type = String(metadata.type || "").toUpperCase();
-    if (metadata.postId) return "community.html#post/" + encodeURIComponent(metadata.postId);
-    if (type === "FRIEND_REQUEST") return "community.html#people";
-    if (type === "FRIEND_ACCEPTED") return metadata.actorUsername
-      ? "community.html#profile/" + encodeURIComponent(metadata.actorUsername)
-      : "community.html#people";
-    if (metadata.conversationId) return "community.html#messages/" + encodeURIComponent(metadata.conversationId);
-    if (type.includes("MESSAGE") || metadata.groupId) return "community.html#messages";
-    if (metadata.actorUsername) return "community.html#profile/" + encodeURIComponent(metadata.actorUsername);
-    return "community.html#feed";
-  }
-  function matchesFilter(item) {
-    if (activeFilter === "all") return true;
-    const type = String(item.metadata?.type || "").toUpperCase();
-    if (activeFilter === "likes") return type === "POST_REACTION";
-    if (activeFilter === "comments") return type === "POST_COMMENT";
-    if (activeFilter === "shares") return type === "POST_SHARED";
-    if (activeFilter === "friends") return ["FRIEND_REQUEST","FRIEND_ACCEPTED"].includes(type);
-    if (activeFilter === "messages") return type.includes("MESSAGE") || Boolean(item.metadata?.conversationId);
-    return true;
-  }
   function render() {
     const unread = notifications.filter(item => !item.readAt).length;
     count.textContent = notifications.length + " notification" + (notifications.length === 1 ? "" : "s") + " · " + unread + " unread";
     $("mark-all-read").disabled = unread === 0;
-    const visible = notifications.filter(matchesFilter);
-    if (!visible.length) {
-      const message = notifications.length
-        ? "No notifications in this filter."
-        : context === "preproom"
-          ? "Friend requests, post activity and messages will appear here."
-          : "Learning reminders, announcements and important account updates will appear here.";
-      list.innerHTML = '<div class="notification-empty"><strong>You’re all caught up.</strong><p>' + esc(message) + '</p></div>';
+    if (!notifications.length) {
+      list.innerHTML = '<div class="notification-empty"><strong>You’re all caught up.</strong><p>Learning reminders, announcements and important account updates will appear here.</p></div>';
       list.setAttribute("aria-busy","false");
       return;
     }
-    list.innerHTML = visible.map(item => {
+    list.innerHTML = notifications.map(item => {
       const unreadClass = item.readAt ? "" : " is-unread";
-      const href = destinationFor(item);
       return '<article class="notification-item' + unreadClass + '" data-id="' + esc(item.id) + '">' +
-        '<a class="notification-item-main" data-open-notification="' + esc(item.id) + '" href="' + esc(href) + '">' +
+        '<a class="notification-item-main" data-open-notification="' + esc(item.id) + '" href="' + esc(dashboardPath) + '">' +
           '<div class="notification-item-icon" aria-hidden="true">' + esc(icons[item.category] || "●") + '</div>' +
           '<div class="notification-item-copy"><h3>' + esc(item.title) + '</h3><p>' + esc(item.body) + '</p><time datetime="' + esc(item.createdAt) + '">' + esc(formatDate(item.createdAt)) + '</time></div>' +
         '</a>' +
@@ -151,16 +103,6 @@
     window.location.href = destination;
   });
 
-  filterBar?.addEventListener("click", event => {
-    const button = event.target.closest("[data-notification-filter]");
-    if (!button) return;
-    activeFilter = button.dataset.notificationFilter || "all";
-    filterBar.querySelectorAll("[data-notification-filter]").forEach(item => {
-      item.classList.toggle("active", item === button);
-      item.setAttribute("aria-pressed", String(item === button));
-    });
-    render();
-  });
   $("mark-all-read").addEventListener("click", async () => {
     const button = $("mark-all-read"); button.disabled = true;
     try {
@@ -171,7 +113,7 @@
   });
   $("refresh-notifications").addEventListener("click", load);
 
-  if (context === "tracker" && (account.role === "ADMIN" || account.isAdmin === true)) {
+  if (account.role === "ADMIN" || account.isAdmin === true) {
     $("notification-admin").hidden = false;
     $("notification-compose-form").addEventListener("submit", async event => {
       event.preventDefault();
