@@ -1,4 +1,5 @@
 const express = require("express");
+const path = require("path");
 const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
@@ -19,11 +20,23 @@ const learningRoutes = require("./routes/learning").router;
 const communityRoutes = require("./routes/community");
 
 const app = express();
+// The frontend is the existing static HTML/CSS/JavaScript application at the
+// repository root. Keep the path anchored to this file, not the process CWD.
+const frontendRoot = path.resolve(__dirname, "../..");
+
 // The API is hosted behind Render's single reverse-proxy hop. Trust only that
 // hop so IP-based rate limits use the originating client address.
 app.set("trust proxy", process.env.NODE_ENV === "production" ? 1 : false);
 app.disable("x-powered-by");
-app.use(helmet());
+// Keep Helmet's default Content-Security-Policy on API responses. The existing
+// static HTML application is served with Helmet's other security headers but
+// without a new CSP that could unexpectedly block its established page scripts.
+const apiHelmet = helmet();
+const frontendHelmet = helmet({ contentSecurityPolicy: false });
+app.use((req, res, next) => {
+  const isApiRequest = req.path === "/api" || req.path.startsWith("/api/");
+  return (isApiRequest ? apiHelmet : frontendHelmet)(req, res, next);
+});
 app.use(cors({
   origin(origin, callback) {
     if (!origin || isAllowedOrigin(origin)) return callback(null, true);
@@ -55,11 +68,22 @@ app.use("/api", apiLimiter);
 // malformed request floods do not bypass the first protection layer.
 app.use(express.json({ limit: "100kb", verify: (req, _res, buffer) => { req.rawBody = Buffer.from(buffer); } }));
 
-app.get("/", (_req, res) => res.json({
-  name: "Study Tracer API",
-  ok: true,
-  health: "/api/health"
-}));
+// Browsers receive the existing HTML landing page. Keep the JSON response for
+// API clients that do not explicitly request HTML, preserving the old API root.
+app.get("/", (req, res, next) => {
+  const acceptHeader = req.get("accept") || "";
+  if (acceptHeader.includes("text/html")) {
+    return res.sendFile(path.join(frontendRoot, "index.html"), (error) => {
+      if (error) next(error);
+    });
+  }
+
+  return res.json({
+    name: "Study Tracer API",
+    ok: true,
+    health: "/api/health"
+  });
+});
 
 app.get("/api/health", async (_req, res) => {
   try {
@@ -97,6 +121,21 @@ app.use("/api/account", accountRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/learning", learningRoutes);
 app.use("/api/community", communityRoutes);
+
+// Never expose the backend source, environment examples, tests, or package
+// metadata through the public static-file handler.
+app.use(/^\/backend(?:\/|$)/, (_req, res) => {
+  res.status(404).json({ error: "Not found." });
+});
+
+// Serve the existing multi-page HTML application and its CSS, JavaScript,
+// images, and other public assets. API routes above retain precedence.
+app.use(express.static(frontendRoot, {
+  dotfiles: "ignore",
+  index: "index.html",
+  redirect: false,
+  fallthrough: true
+}));
 
 app.use((_req, res) => res.status(404).json({ error: "Route not found." }));
 

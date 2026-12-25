@@ -59,7 +59,7 @@
   </main>
   <script>
   (() => {
-    const API=(window.AT_API_BASE||"https://academic-tracker-0b2q.onrender.com").replace(/\/$/,"");
+    const API=(window.AT_API_BASE || (["localhost", "127.0.0.1"].includes(window.location.hostname) ? window.location.origin : "https://academic-tracker-0b2q.onrender.com")).replace(/\/$/,"");
     const token=localStorage.getItem("academic-tracker-token");
     const status=document.getElementById("status");
     const goFor=user=>user?.educationTrack==="HIGHER"?"university-dashboard.html":"dashboard.html";
