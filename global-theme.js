@@ -29,6 +29,7 @@
   ensureStylesheet("vibrant-refresh.css", "data-vibrant-refresh");
   ensureStylesheet("theme-page-overrides.css", "data-page-theme-overrides");
   ensureStylesheet("study-track-dark-overhaul.css", "data-study-track-dark-overhaul");
+  ensureStylesheet("futuristic-theme.css", "data-futuristic-theme");
 
   // Remove any stale theme toggle buttons from cached markup.
   const removeStaleToggles = () => {
