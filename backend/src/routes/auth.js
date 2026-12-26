@@ -126,6 +126,46 @@ router.post("/login", loginLimiter, async (req, res, next) => {
     return res.json({ token: issueToken(updatedUser.id, updatedUser.sessionVersion), user: publicUser(updatedUser) });
   } catch (error) { next(error); }
 });
+router.post("/admin/login", loginLimiter, async (req, res, next) => {
+  res.set("Cache-Control", "no-store");
+  try {
+    const email = cleanString(req.body?.email, 254).toLowerCase();
+    const password = req.body?.password;
+    if (!email || typeof password !== "string" || !password) {
+      return res.status(400).json({ error: "Enter your administrator email and password." });
+    }
+
+    const user = await prisma.user.findFirst({
+      where: { email: { equals: email, mode: "insensitive" } }
+    });
+    const passwordMatches = user
+      ? await bcrypt.compare(password, user.passwordHash)
+      : false;
+    const adminRole = user && ["ADMIN", "DEVELOPER", "DEV"].includes(String(user.role || "").toUpperCase());
+
+    // Use one generic response so this endpoint does not disclose whether an
+    // email belongs to an administrator account.
+    if (!user || !adminRole || !passwordMatches) {
+      return res.status(401).json({ error: "Administrator email or password is incorrect." });
+    }
+    if (String(user.status || "ACTIVE").toUpperCase() !== "ACTIVE") {
+      return res.status(403).json({ error: "This administrator account is not active. Contact the system owner." });
+    }
+
+    const now = new Date();
+    const updatedUser = await prisma.user.update({
+      where: { id: user.id },
+      data: { lastLoginAt: now, lastActiveAt: now }
+    });
+    return res.json({
+      token: issueToken(updatedUser.id, updatedUser.sessionVersion),
+      user: publicUser(updatedUser)
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.post("/logout", requireAuth, async (req, res, next) => {
   try {
     await prisma.user.update({ where: { id: req.userId }, data: { sessionVersion: { increment: 1 } } });
