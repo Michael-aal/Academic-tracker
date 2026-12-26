@@ -6,7 +6,7 @@
   document.documentElement.style.colorScheme = "dark";
   if (document.body.classList.contains("at-has-global-navigation")) return;
   const initialFile = location.pathname.split("/").pop() || "dashboard.html";
-  if (initialFile === "login.html" || initialFile === "register.html") return;
+  if (["index.html","login.html","register.html","admin-login.html","reset-password.html"].includes(initialFile)) return;
   document.body.classList.add("at-has-global-navigation");
 
   const routes = [
@@ -448,7 +448,7 @@
       appSidebar.setAttribute('aria-hidden', 'false');
       appSidebar.inert = false;
       document.body.classList.remove('at-app-sidebar-open');
-      sidebarToggle.setAttribute('aria-expanded', String(appSidebar.classList.contains('is-collapsed') || (sidebarNative && !sidebarNative.closest('.app-shell, .uni-shell')?.classList.contains('is-sidebar-collapsed'))));
+      sidebarToggle.setAttribute('aria-expanded', String(sidebarNative ? !sidebarNative.closest('.app-shell, .uni-shell')?.classList.contains('is-sidebar-collapsed') : !appSidebar.classList.contains('is-collapsed')));
       sidebarToggle.setAttribute('aria-label', 'Collapse or expand sidebar');
     } else {
       if (!appSidebar.classList.contains('is-drawer-open')) { appSidebar.setAttribute('aria-hidden', 'true'); appSidebar.inert = true; }
