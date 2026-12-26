@@ -36,6 +36,7 @@ model User {
   aiUsageRecords        AiUsageRecord[]
   notifications         Notification[]          @relation("NotificationRecipient")
   sentNotifications    Notification[]          @relation("NotificationCreator")
+  passwordRecoveryRequests PasswordRecoveryRequest[] @relation("PasswordRecoveryUser")
 
   @@map("users")
 }
@@ -597,4 +598,26 @@ model ChallengeMessage {
   challenge   Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
   @@index([challengeId, teamKey, createdAt])
   @@map("challenge_messages")
+}
+
+
+model PasswordRecoveryRequest {
+  id             String    @id @default(cuid())
+  email          String    @db.VarChar(254)
+  userId         String?   @map("user_id")
+  status         String    @default("PENDING") @db.VarChar(20)
+  codeHash       String?   @map("code_hash") @db.VarChar(100)
+  codeExpiresAt  DateTime? @map("code_expires_at")
+  codeAttempts   Int       @default(0) @map("code_attempts")
+  codeUsedAt     DateTime? @map("code_used_at")
+  reviewedById   String?   @map("reviewed_by_id")
+  reviewedAt     DateTime? @map("reviewed_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  user           User?     @relation("PasswordRecoveryUser", fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([email, createdAt])
+  @@index([userId, status])
+  @@map("password_recovery_requests")
 }
