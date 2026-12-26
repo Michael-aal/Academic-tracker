@@ -91,3 +91,13 @@ body.dashboard-drawer-open{overflow:hidden}
   .uni-main{width:calc(100% - var(--uni-sidebar-expanded));margin-left:var(--uni-sidebar-expanded);margin-right:0}
   .uni-shell.is-sidebar-collapsed .uni-main{width:calc(100% - var(--uni-sidebar-collapsed));margin-left:var(--uni-sidebar-collapsed)}
 }
+
+/* Keep the real dashboard sidebar visible when the shared top navigation is active. */
+@media (min-width:1200px){
+  body.at-has-global-navigation .app-shell > #student-sidebar{display:flex!important;}
+  body.at-has-global-navigation .app-shell > .main{width:calc(100% - var(--student-sidebar-expanded));max-width:none;margin-left:var(--student-sidebar-expanded);margin-right:0;}
+  body.at-has-global-navigation .app-shell.is-sidebar-collapsed > .main{width:calc(100% - var(--student-sidebar-collapsed));margin-left:var(--student-sidebar-collapsed);}
+  body.at-has-global-navigation .uni-shell > #uni-sidebar{display:flex!important;}
+  body.at-has-global-navigation .uni-shell > .uni-main{width:calc(100% - var(--uni-sidebar-expanded));max-width:none;margin-left:var(--uni-sidebar-expanded);margin-right:0;}
+  body.at-has-global-navigation .uni-shell.is-sidebar-collapsed > .uni-main{width:calc(100% - var(--uni-sidebar-collapsed));margin-left:var(--uni-sidebar-collapsed);}
+}
