@@ -1472,7 +1472,6 @@
         el("div", { class: "ad-field" }, el("label", { text: "Default table page size" }), pageSel)
       ),
       el("label", { class: "ad-checkbox-row" }, compactChk, el("span", { text: "Use compact table density" })),
-      el("label", { class: "ad-checkbox-row" }, collapseChk, el("span", { text: "Collapse sidebar by default on desktop" })),
       prefBtn
     );
 
