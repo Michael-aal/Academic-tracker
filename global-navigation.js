@@ -483,6 +483,7 @@
   syncAppSidebar();
   const activeInstall = appSidebar.querySelector('#at-nav-install-app');
   if (activeInstall) activeInstall.addEventListener('click', () => window.ATInstallApp?.());
-  sidebarToggle.setAttribute('aria-controls', appSidebar.id);\n  sidebarToggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 9h4M13 13h4"/></svg>';
+  sidebarToggle.setAttribute('aria-controls', appSidebar.id);
+  sidebarToggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 9h4M13 13h4"/></svg>';
   if (file === 'index.html' || file === 'login.html' || file === 'register.html') document.body.classList.remove('at-has-global-navigation');
 })();
