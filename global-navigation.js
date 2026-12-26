@@ -6,7 +6,7 @@
   document.documentElement.style.colorScheme = "dark";
   if (document.body.classList.contains("at-has-global-navigation")) return;
   const initialFile = location.pathname.split("/").pop() || "dashboard.html";
-  if (initialFile === "login.html" || initialFile === "register.html") return;
+  if (["index.html","login.html","register.html","admin-login.html","reset-password.html"].includes(initialFile)) return;
   document.body.classList.add("at-has-global-navigation");
 
   const routes = [
@@ -108,7 +108,7 @@
     el.classList.add("at-legacy-header");
     el.setAttribute("aria-hidden","true");
   });
-  document.querySelectorAll(".sidebar, .mobile-nav, .ai-mobile-menu, .uni-sidebar, .uni-nav").forEach(el => {
+  document.querySelectorAll(".mobile-nav, .ai-mobile-menu, .ai-global-nav").forEach(el => {
     el.classList.add("at-legacy-sidebar");
     el.setAttribute("aria-hidden","true");
   });
@@ -384,4 +384,113 @@
       keepalive: true
     }).catch(error => console.warn("Server-side sign-out could not be confirmed", error));
   }, true);
+  // Shared sidebar system: reuse the native dashboard sidebars and provide the same
+  // navigation shell on every other authenticated app page.
+  const sidebarNative = document.querySelector('#student-sidebar, #uni-sidebar');
+  const sidebarToggle = header.querySelector('#at-nav-menu-toggle');
+  const sidebarDesktop = window.matchMedia('(min-width: 1200px)');
+  let appSidebar = sidebarNative;
+  let appScrim = sidebarNative ? document.querySelector('#dashboard-sidebar-scrim, #uni-sidebar-scrim') : null;
+  if (!appSidebar) {
+    appSidebar = document.createElement('aside');
+    appSidebar.id = 'at-app-sidebar';
+    appSidebar.className = 'at-app-sidebar';
+    appSidebar.setAttribute('aria-label', file.startsWith('admin-') ? 'Administrator navigation' : 'Study Tracer navigation');
+    const links = [...menu.querySelectorAll('a[data-at-route]')].filter(a => !file.startsWith('admin-') || a.getAttribute('href').startsWith('admin-'));
+    const nav = document.createElement('nav');
+    nav.className = 'at-app-sidebar-nav';
+    nav.setAttribute('aria-label', 'Workspace pages');
+    links.forEach(link => {
+      const item = link.cloneNode(true);
+      item.className = 'at-app-sidebar-link';
+      item.removeAttribute('data-at-route');
+      const label = item.querySelector('span');
+      if (!label) { const text = document.createElement('span'); text.textContent = link.textContent.trim(); item.append(text); }
+      const itemLabel = item.querySelector('span')?.textContent.trim() || link.textContent.trim();
+      item.title = itemLabel;
+      item.setAttribute('aria-label', itemLabel);
+      if (link.getAttribute('href').split('?')[0] === file) { item.classList.add('is-active'); item.setAttribute('aria-current', 'page'); }
+      nav.append(item);
+    });
+    const brand = document.createElement('a');
+    brand.className = 'at-app-sidebar-brand';
+    brand.href = file.startsWith('admin-') ? 'admin-dashboard.html' : (isHigherTrack ? 'university-dashboard.html' : 'dashboard.html');
+    brand.innerHTML = '<span class="at-nav-brand-mark">S</span><span>Study <b>Tracer</b></span>';
+    const footer = document.createElement('div');
+    footer.className = 'at-app-sidebar-footer';
+    footer.innerHTML = '<a href="profile.html">' + icon('user') + '<span>Profile &amp; settings</span></a><a href="index.html">' + icon('home') + '<span>Website home</span></a>';
+    appSidebar.append(brand, nav, footer);
+    document.body.insertBefore(appSidebar, document.body.firstChild);
+    document.body.classList.add('at-has-generated-sidebar');
+    appScrim = document.createElement('button');
+    appScrim.type = 'button';
+    appScrim.className = 'at-app-sidebar-scrim';
+    appScrim.setAttribute('aria-label', 'Close navigation');
+    appScrim.tabIndex = -1;
+    document.body.append(appScrim);
+  } else {
+    appSidebar.classList.add('at-app-sidebar-native');
+    document.body.classList.add('at-has-native-sidebar');
+  }
+  const closeAppSidebar = (restore) => {
+    if (sidebarDesktop.matches) return;
+    appSidebar.classList.remove('is-drawer-open');
+    appScrim && appScrim.classList.remove('is-visible');
+    appSidebar.setAttribute('aria-hidden', 'true');
+    appSidebar.inert = true;
+    document.body.classList.remove('at-app-sidebar-open', 'dashboard-drawer-open');
+    sidebarToggle.setAttribute('aria-expanded', 'false');
+    sidebarToggle.setAttribute('aria-label', 'Open navigation');
+    if (restore) sidebarToggle.focus();
+  };
+  const syncAppSidebar = () => {
+    sidebarToggle.innerHTML = sidebarDesktop.matches
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 9h4M13 13h4"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    if (sidebarDesktop.matches) {
+      appSidebar.classList.remove('is-drawer-open');
+      appScrim && appScrim.classList.remove('is-visible');
+      appSidebar.setAttribute('aria-hidden', 'false');
+      appSidebar.inert = false;
+      document.body.classList.remove('at-app-sidebar-open', 'dashboard-drawer-open');
+      sidebarToggle.setAttribute('aria-expanded', String(sidebarNative ? !sidebarNative.closest('.app-shell, .uni-shell')?.classList.contains('is-sidebar-collapsed') : !appSidebar.classList.contains('is-collapsed')));
+      sidebarToggle.setAttribute('aria-label', 'Collapse or expand sidebar');
+    } else {
+      if (!appSidebar.classList.contains('is-drawer-open')) { appSidebar.setAttribute('aria-hidden', 'true'); appSidebar.inert = true; }
+      sidebarToggle.setAttribute('aria-expanded', String(appSidebar.classList.contains('is-drawer-open')));
+      sidebarToggle.setAttribute('aria-label', appSidebar.classList.contains('is-drawer-open') ? 'Close navigation' : 'Open navigation');
+    }
+  };
+  sidebarToggle.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (sidebarDesktop.matches) {
+      if (sidebarNative) sidebarNative.closest('.app-shell, .uni-shell')?.classList.toggle('is-sidebar-collapsed');
+      else appSidebar.classList.toggle('is-collapsed');
+      syncAppSidebar();
+    } else if (appSidebar.classList.contains('is-drawer-open')) closeAppSidebar(false);
+    else {
+      appSidebar.classList.add('is-drawer-open');
+      appScrim && appScrim.classList.add('is-visible');
+      appSidebar.setAttribute('aria-hidden', 'false');
+      appSidebar.inert = false;
+      document.body.classList.add('at-app-sidebar-open', 'dashboard-drawer-open');
+      sidebarToggle.setAttribute('aria-expanded', 'true');
+      sidebarToggle.setAttribute('aria-label', 'Close navigation');
+      appSidebar.querySelector('a[href],button:not([disabled])')?.focus();
+    }
+  }, true);
+  if (!sidebarNative) {
+    appScrim && appScrim.addEventListener('click', () => closeAppSidebar(true));
+    appSidebar.addEventListener('click', event => { if (!sidebarDesktop.matches && event.target.closest('a[href],button')) closeAppSidebar(false); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && appSidebar.classList.contains('is-drawer-open')) closeAppSidebar(true); });
+  }
+  sidebarDesktop.addEventListener?.('change', syncAppSidebar);
+  window.addEventListener('resize', syncAppSidebar, { passive: true });
+  syncAppSidebar();
+  const activeInstall = appSidebar.querySelector('#at-nav-install-app');
+  if (activeInstall) activeInstall.addEventListener('click', () => window.ATInstallApp?.());
+  sidebarToggle.classList.add('at-sidebar-toggle');
+  sidebarToggle.setAttribute('aria-controls', appSidebar.id);
+  if (file === 'index.html' || file === 'login.html' || file === 'register.html') document.body.classList.remove('at-has-global-navigation');
 })();

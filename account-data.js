@@ -4,7 +4,7 @@
   const status = document.getElementById("account-export-status");
   if (!button || !status) return;
   const token = localStorage.getItem("academic-tracker-token") || "";
-  const api = (window.AT_API_BASE || "https://academic-tracker-0b2q.onrender.com").replace(/\/$/, "");
+  const api = (window.AT_API_BASE || (["localhost", "127.0.0.1"].includes(window.location.hostname) ? window.location.origin : "https://academic-tracker-0b2q.onrender.com")).replace(/\/$/, "");
   button.addEventListener("click", async () => {
     if (!token) { location.replace("login.html"); return; }
     button.disabled = true;

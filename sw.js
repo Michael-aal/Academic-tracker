@@ -6,7 +6,7 @@ const APP_SHELL = [
   "./dashboard.html", "./dashboard-auth.js",
   "./notifications.html", "./notifications.css", "./notifications.js",
   "./site-design-system.css", "./styles.css", "./ui-polish.css", "./focus.css",
-  "./app.js", "./global-theme.js", "./global-navigation.css", "./global-navigation.js",
+  "./app.js", "./global-theme.js", "./global-navigation.css", "./global-navigation.js", "./tool-video-background.css", "./tool-video-background.js",
   "./vibrant-refresh.css", "./study-track-dark-overhaul.css",
   "./manifest.webmanifest", "./assets/icon.svg", "./pwa-install.js", "./pwa-install.css",
   "./english-studio.html", "./english-studio.css", "./english-studio.js",
