@@ -125,7 +125,7 @@ const quizAttemptLimiter = rateLimit({
 });
 router.use("/attempts", quizAttemptLimiter);
 
-function buildPrompt({ action, subject, topic, content, level, questionCount, cardCount, difficulty, studentProfile }) {
+function buildPrompt({ action, subject, topic, content, level, questionCount, cardCount, difficulty, quizMode = "normal", studentProfile }) {
   const context = [
     "Subject: " + (subject || "Not specified"),
     "Topic: " + (topic || "Not specified"),
@@ -139,7 +139,7 @@ function buildPrompt({ action, subject, topic, content, level, questionCount, ca
 
   const tasks = {
     tutor: "Act as a patient, conversational teacher appropriate to the student's education track and programme. For higher-institution students, use university-level depth and their registered course context; for secondary students, explain at their school level. Teach the concept the student asks about or the class notes they paste: organize the ideas, define key terms, explain why and how things work, break difficult steps down, and use clear examples or analogies. Keep the conversation natural and remember the prior conversation included in the student material. Answer follow-up questions directly and adapt when the student says they are confused. Do not create quizzes, tests, multiple-choice questions, or homework questions; the separate quiz generator handles those. Do not end with a test question. Instead, offer a useful next explanation or ask whether they want one part explained differently. When a relevant educational video would help, mention that a related video link is available in the interface. If the question is ambiguous, state your assumption. Do not pretend certainty when unsure.",
-    quiz: "Return only one complete valid JSON object with top-level keys title and questions; do not include Markdown or surrounding text. Generate exactly " + questionCount + " unique, complete, academically accurate multiple-choice questions for the specified subject, topic, academic level, and " + difficulty + " difficulty. Each question object must contain these exact keys: id (unique string), question (complete string), options (array of exactly four objects), correctAnswer (one option ID), explanation (accurate string), and hint (non-empty clue that does not reveal the answer). Each option object must contain exactly id and text; option IDs must be A, B, C, D exactly once. correctAnswer must exactly match one of those IDs. Do not use alternate property names such as label/value, omit fields, duplicate questions/options, or stop before closing the JSON. Use supplied notes as the primary source when present and do not invent facts. Verify the question count and answer keys before returning JSON.",
+    quiz: "Return only one complete valid JSON object with top-level keys title and questions; do not include Markdown or surrounding text. Generate exactly " + questionCount + " unique, complete, academically accurate multiple-choice questions for the specified subject, topic, academic level, and " + difficulty + " difficulty. Each question object must contain these exact keys: id (unique string), question (complete string), options (array of exactly four objects), correctAnswer (one option ID), explanation (accurate string), and hint (non-empty clue that does not reveal the answer). Each option object must contain exactly id and text; option IDs must be A, B, C, D exactly once. correctAnswer must exactly match one of those IDs. Do not use alternate property names such as label/value, omit fields, duplicate questions/options, or stop before closing the JSON. Use supplied notes as the primary source when present and do not invent facts. Verify the question count and answer keys before returning JSON. " + (quizMode === "revision" ? "REVISION MODE: use the supplied class notes and topic as the primary source; reinforce previously taught concepts, identify key facts and common misconceptions, and make explanations especially helpful for learning. Do not assume access to private study history that was not supplied." : quizMode === "exam" ? "EXAMINATION MODE: write formal assessment-style questions with clear, precise wording and plausible distractors. Do not include coaching language in question wording. Keep hints neutral and non-revealing; the student should complete the paper before reviewing explanations." : "NORMAL PRACTICE MODE: create a balanced independent practice quiz focused on understanding the selected subject and topic. Use a mix of recall and application questions without assuming the student is sitting a formal examination."),
     summarize: "Summarize the supplied study material for revision. Start with a short overview, then organize the main ideas under clear headings with important facts, definitions, steps, and formulas where relevant. Keep the summary focused on the supplied topic and subject, preserve the meaning, and do not add unsupported claims. Do not generate quiz questions, tests, flashcards, or self-test questions. If no notes were supplied, ask the student to paste notes.",
     flashcards: "Return only a JSON object with a cards array. Generate exactly " + cardCount + " accurate study flashcards for the specified subject and topic, using the supplied notes as the primary source when present. Each card must contain a concise question field and an accurate answer field. Make cards useful for active recall: definitions, processes, causes, formulas, distinctions, and key facts. Do not write multiple-choice options, quiz scores, or a test. Do not invent details absent from the notes when notes are provided. Keep each question under 700 characters and each answer under 1800 characters.",
     "word-spotlight": "Return ONLY one valid JSON object with keys word, partOfSpeech, pronunciation, definition, example, and usageTip. Generate exactly one fresh, useful English vocabulary word appropriate for the signed-in student education track. Prefer an interesting, practical word rather than an obscure word. Do not choose any word listed in the excluded words supplied by the student. Include a clear part of speech, readable IPA pronunciation (prefer standard British English; do not invent uncertain IPA), a concise accurate definition, one natural original example sentence, and a short usage tip or common distinction. Keep explanations age-appropriate and easy to understand. Do not add Markdown or text outside the JSON object.",
@@ -221,7 +221,7 @@ router.get("/attempts/:attemptId", async (req, res, next) => {
         explanation: question.explanation
       };
     }
-    return res.json({ attemptId: attempt.id, status: attempt.status, quiz: publicQuiz(attempt.questionData), submittedAnswers: savedAnswers, feedbackByQuestion, result: attempt.resultData, createdAt: attempt.createdAt, completedAt: attempt.completedAt });
+    return res.json({ attemptId: attempt.id, status: attempt.status, quiz: { ...publicQuiz(attempt.questionData), mode: attempt.questionData?.mode || "normal" }, submittedAnswers: savedAnswers, feedbackByQuestion, result: attempt.resultData, createdAt: attempt.createdAt, completedAt: attempt.completedAt });
   } catch (error) { return next(error); }
 });
 
@@ -293,6 +293,7 @@ router.post("/", validateAiRequest, aiUsageAudit, async (req, res) => {
   const questionCount = req.body?.questionCount === undefined ? 5 : req.body.questionCount;
   const cardCount = req.body?.cardCount === undefined ? 10 : req.body.cardCount;
   const difficulty = typeof req.body?.difficulty === "string" ? req.body.difficulty.toLowerCase() : "medium";
+  const quizMode = ["normal", "revision", "exam"].includes(req.body?.quizMode) ? req.body.quizMode : "normal";
   const timePerQuestionSeconds = req.body?.timePerQuestionSeconds === undefined ? 0 : req.body.timePerQuestionSeconds;
 
   if (!ACTIONS.has(action)) return res.status(400).json({ error: "Choose a supported AI learning task." });
@@ -321,7 +322,7 @@ router.post("/", validateAiRequest, aiUsageAudit, async (req, res) => {
     const courses = user.educationTrack === "HIGHER" ? await prisma.universityCourse.findMany({ where: { userId: req.userId }, select: { code: true, title: true, creditUnits: true, targetScore: true, results: { orderBy: { updatedAt: "desc" }, take: 6, select: { academicYear: true, semester: true, caScore: true, examScore: true } } }, orderBy: { code: "asc" }, take: 60 }) : [];
     const studentProfile = { ...user, courses };
     const completion = await requestChatCompletion({
-      messages: [{ role: "user", content: buildPrompt({ action, subject, topic, content, level, questionCount, cardCount, difficulty, studentProfile }) }],
+      messages: [{ role: "user", content: buildPrompt({ action, subject, topic, content, level, questionCount, cardCount, difficulty, quizMode, studentProfile }) }],
       temperature: ["quiz", "english-practice"].includes(action) ? 0.2 : 0.4,
       ...(["quiz", "word-spotlight", "english-practice"].includes(action) ? { response_format: { type: "json_object" } } : {}),
       max_tokens: action === "quiz" ? Math.min(12000, 3000 + questionCount * 850) : action === "english-practice" ? Math.min(10000, 1800 + questionCount * 500) : action === "flashcards" ? 5000 : action === "story" ? 3200 : action === "word-spotlight" ? 650 : 1800
@@ -547,6 +548,7 @@ router.post("/", validateAiRequest, aiUsageAudit, async (req, res) => {
       }
 
       quiz.timePerQuestionSeconds = timePerQuestionSeconds;
+      quiz.mode = quizMode;
       const challengeGeneration = req.body?.purpose === "challenge";
       if (challengeGeneration) {
         // Challenge creation needs the answer key on the server-side save path.
@@ -559,7 +561,7 @@ router.post("/", validateAiRequest, aiUsageAudit, async (req, res) => {
         });
       }
       const attempt = await prisma.aiQuizAttempt.create({ data: { userId: req.userId, title: quiz.title, subject, topic, difficulty, questionData: quiz, status: "IN_PROGRESS" }, select: { id: true } });
-      return res.status(201).json({ quiz: publicQuiz(quiz), attemptId: attempt.id, action, model, provider });
+      return res.status(201).json({ quiz: { ...publicQuiz(quiz), mode: quizMode }, attemptId: attempt.id, action, model, provider });
     }
     res.json({ answer: answer.trim(), action, model, provider });
   } catch (error) {
