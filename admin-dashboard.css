@@ -1163,14 +1163,28 @@ button, input, select, textarea {
 }
 
 /* Responsive layout
-   Desktop >=1200px: fixed, always-visible sidebar; no menu/collapse controls.
-   Tablet 768-1199px and mobile <768px: off-canvas drawer with scrim. */
+   Desktop >=1200px: fixed sidebar, expanded by default; toggle to icon rail.
+   Tablet 768-1199px and mobile <768px: off-canvas drawer. */
 @media (min-width: 1200px) {
   .ad-main {
     margin-left: var(--ad-sidebar-w);
+    transition: margin-left 0.22s ease;
   }
-  .ad-collapse-btn,
-  .ad-mobile-menu-btn,
+  .ad-sidebar {
+    transition: width 0.22s ease;
+  }
+  .ad-shell.is-collapsed .ad-sidebar {
+    width: var(--ad-sidebar-collapsed-w);
+  }
+  .ad-shell.is-collapsed .ad-main {
+    margin-left: var(--ad-sidebar-collapsed-w);
+  }
+  .ad-mobile-menu-btn {
+    display: grid;
+  }
+  .ad-mobile-menu-btn[aria-expanded="false"] {
+    /* Expanded desktop navigation: button offers collapse. */
+  }
   .ad-scrim {
     display: none !important;
   }
