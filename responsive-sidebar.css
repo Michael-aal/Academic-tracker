@@ -84,3 +84,10 @@
  .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav button::before{content:"↪"}
 }
 body.dashboard-drawer-open{overflow:hidden}
+
+@media(min-width:1200px){
+  .main{width:calc(100% - var(--student-sidebar-expanded));margin-left:var(--student-sidebar-expanded);margin-right:0}
+  .app-shell.is-sidebar-collapsed .main{width:calc(100% - var(--student-sidebar-collapsed));margin-left:var(--student-sidebar-collapsed)}
+  .uni-main{width:calc(100% - var(--uni-sidebar-expanded));margin-left:var(--uni-sidebar-expanded);margin-right:0}
+  .uni-shell.is-sidebar-collapsed .uni-main{width:calc(100% - var(--uni-sidebar-collapsed));margin-left:var(--uni-sidebar-collapsed)}
+}
