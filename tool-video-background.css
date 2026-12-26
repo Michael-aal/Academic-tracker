@@ -53,3 +53,28 @@
   .tool-video-media{background:transparent}
   .tool-video-hero.tool-video-playing .tool-video-media video{opacity:0}
 }
+
+/* The purpose label tells visitors what the background footage demonstrates. */
+.tool-video-purpose{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  width:fit-content;
+  max-width:min(100%,720px);
+  margin:0 0 14px!important;
+  padding:7px 11px;
+  border:1px solid rgba(196,181,253,.28);
+  border-radius:999px;
+  background:rgba(17,13,27,.72);
+  color:#e9ddff!important;
+  font-size:11px!important;
+  font-weight:700;
+  line-height:1.45;
+  letter-spacing:.045em;
+  text-transform:uppercase;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+@media(max-width:640px){
+  .tool-video-purpose{font-size:9px!important;padding:6px 9px;white-space:normal}
+}
