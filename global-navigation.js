@@ -435,7 +435,7 @@
     appScrim && appScrim.classList.remove('is-visible');
     appSidebar.setAttribute('aria-hidden', 'true');
     appSidebar.inert = true;
-    document.body.classList.remove('at-app-sidebar-open');
+    document.body.classList.remove('at-app-sidebar-open', 'dashboard-drawer-open');
     sidebarToggle.setAttribute('aria-expanded', 'false');
     sidebarToggle.setAttribute('aria-label', 'Open navigation');
     if (restore) sidebarToggle.focus();
@@ -446,7 +446,7 @@
       appScrim && appScrim.classList.remove('is-visible');
       appSidebar.setAttribute('aria-hidden', 'false');
       appSidebar.inert = false;
-      document.body.classList.remove('at-app-sidebar-open');
+      document.body.classList.remove('at-app-sidebar-open', 'dashboard-drawer-open');
       sidebarToggle.setAttribute('aria-expanded', String(sidebarNative ? !sidebarNative.closest('.app-shell, .uni-shell')?.classList.contains('is-sidebar-collapsed') : !appSidebar.classList.contains('is-collapsed')));
       sidebarToggle.setAttribute('aria-label', 'Collapse or expand sidebar');
     } else {
@@ -468,17 +468,19 @@
       appScrim && appScrim.classList.add('is-visible');
       appSidebar.setAttribute('aria-hidden', 'false');
       appSidebar.inert = false;
-      document.body.classList.add('at-app-sidebar-open');
+      document.body.classList.add('at-app-sidebar-open', 'dashboard-drawer-open');
       sidebarToggle.setAttribute('aria-expanded', 'true');
       sidebarToggle.setAttribute('aria-label', 'Close navigation');
       appSidebar.querySelector('a[href],button:not([disabled])')?.focus();
     }
   }, true);
-  appScrim && appScrim.addEventListener('click', () => closeAppSidebar(true));
-  appSidebar.addEventListener('click', event => { if (!sidebarDesktop.matches && event.target.closest('a[href],button')) closeAppSidebar(false); });
+  if (!sidebarNative) {
+    appScrim && appScrim.addEventListener('click', () => closeAppSidebar(true));
+    appSidebar.addEventListener('click', event => { if (!sidebarDesktop.matches && event.target.closest('a[href],button')) closeAppSidebar(false); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && appSidebar.classList.contains('is-drawer-open')) closeAppSidebar(true); });
+  }
   sidebarDesktop.addEventListener?.('change', syncAppSidebar);
   window.addEventListener('resize', syncAppSidebar, { passive: true });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && appSidebar.classList.contains('is-drawer-open')) closeAppSidebar(true); });
   syncAppSidebar();
   const activeInstall = appSidebar.querySelector('#at-nav-install-app');
   if (activeInstall) activeInstall.addEventListener('click', () => window.ATInstallApp?.());
