@@ -49,8 +49,6 @@
 .at-nav-menu .at-nav-danger { color:#fecaca; }
 .at-mobile-nav { display:none; }
 .at-has-global-navigation .app-shell { display:block!important; grid-template-columns:minmax(0,1fr)!important; min-height:calc(100svh - 68px); }
-.at-has-global-navigation .app-shell > .sidebar,
-.at-has-global-navigation .sidebar,
 .at-has-global-navigation .mobile-nav,
 .at-has-global-navigation .ai-mobile-menu,
 .at-has-global-navigation .ai-global-nav { display:none!important; }
