@@ -3,9 +3,10 @@
   const API_BASE = (window.AT_API_BASE || "https://academic-tracker-0b2q.onrender.com").replace(/\/$/, "");
   const TOKEN_KEY = "academic-tracker-token";
   const ACCOUNT_KEY = (() => { try { return JSON.parse(localStorage.getItem("academic-tracker-user") || "{}").id || "account"; } catch { return "account"; } })();
-  const ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY;
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(window.location.search);
+  const REQUESTED_MODE = ["normal", "revision", "exam"].includes(params.get("mode")) ? params.get("mode") : "normal";
+  const ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY + ":" + REQUESTED_MODE;
   let attemptId = params.get("attempt");
   let quiz = null;
   let index = 0;
@@ -93,7 +94,7 @@
   }
 
   if (!localStorage.getItem(TOKEN_KEY)) { window.location.replace("login.html"); return; }
-  if (!attemptId) attemptId = localStorage.getItem(ATTEMPT_KEY);
+  if (!attemptId) attemptId = localStorage.getItem(ATTEMPT_KEY) || (REQUESTED_MODE === "normal" ? localStorage.getItem("academic-tracker-active-quiz:" + ACCOUNT_KEY) : null);
   if (attemptId) localStorage.setItem(ATTEMPT_KEY, attemptId);
 
   async function api(path, options = {}) {
@@ -148,7 +149,13 @@
     const question = quiz.questions[index];
     const answered = Object.prototype.hasOwnProperty.call(submittedAnswers, question.id);
     const choice = answered ? submittedAnswers[question.id] : selected[question.id];
-    $("quiz-title").textContent = quiz.title || "Revision quiz";
+    const mode = quiz.mode || REQUESTED_MODE;
+    $("quiz-title").textContent = mode === "exam" ? "Examination Simulator" : mode === "revision" ? "Revision Quiz" : "Normal Quiz";
+    $("quiz-subtitle").textContent = mode === "exam"
+      ? "Complete your timed examination paper. Review explanations after submission."
+      : mode === "revision"
+        ? "Strengthen your understanding and review the explanations as you go."
+        : "Work through your independent practice questions at your own pace.";
     $("quiz-progress-text").textContent = "Question " + (index + 1) + " of " + quiz.questions.length;
     $("quiz-navigation-count").textContent = (index + 1) + " / " + quiz.questions.length;
     $("question-number").textContent = "QUESTION " + (index + 1);
@@ -200,8 +207,9 @@
     $("quiz-results").hidden = false;
     stopQuestionTimer();
     try { localStorage.removeItem(selectionKey()); localStorage.removeItem(timerStateKey()); } catch {}
-    const title = el("h2", "", "Your results");
-    const intro = el("p", "", "You scored " + data.score + " out of " + data.totalQuestions + " (" + data.percentage + "%). Review the explanations below.");
+    const mode = quiz.mode || REQUESTED_MODE;
+    const title = el("h2", "", mode === "exam" ? "Examination results" : mode === "revision" ? "Revision results" : "Quiz results");
+    const intro = el("p", "", "You scored " + data.score + " out of " + data.totalQuestions + " (" + data.percentage + "%). " + (mode === "exam" ? "Your paper is complete. Review the explanations below." : mode === "revision" ? "Use the explanations to strengthen the topics you are revising." : "Review the explanations to check your understanding."));
     const stats = el("div", "quiz-result-summary");
     [["Score", data.score + " / " + data.totalQuestions], ["Percentage", data.percentage + "%"], ["Correct", data.correctAnswers], ["Incorrect", data.incorrectAnswers], ["Unanswered", data.unanswered]].forEach(([label, value]) => {
       const item = el("div", "quiz-result-stat");
@@ -227,11 +235,11 @@
       review.append(card);
     });
     const actions = el("div", "quiz-result-actions");
-    const retry = el("button", "quiz-primary-link", "Create another quiz");
+    const retry = el("button", "quiz-primary-link", mode === "exam" ? "Start another examination" : mode === "revision" ? "Start another revision quiz" : "Create another quiz");
     retry.type = "button";
     retry.addEventListener("click", () => {
       localStorage.removeItem(ATTEMPT_KEY);
-      window.location.href = "ai-learning.html";
+      window.location.href = mode === "exam" ? "exam-simulator.html" : "ai-quiz-setup.html?mode=" + encodeURIComponent(mode);
     });
     const dashboard = el("a", "quiz-secondary-link", "Return to dashboard");
     dashboard.href = "dashboard.html";
@@ -249,6 +257,7 @@
     try {
       const data = await api("/api/ai/attempts/" + encodeURIComponent(attemptId));
       quiz = data.quiz;
+      quiz.mode = ["normal", "revision", "exam"].includes(quiz.mode) ? quiz.mode : REQUESTED_MODE;
       if (!quiz || !Array.isArray(quiz.questions) || !quiz.questions.length) throw new Error("The saved quiz has no valid questions.");
       (data.submittedAnswers || []).forEach(a => { submittedAnswers[a.questionId] = a.optionId; });
       try {
