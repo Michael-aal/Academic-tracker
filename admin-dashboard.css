@@ -55,20 +55,15 @@ button, input, select, textarea {
 
 /* Shell */
 .ad-shell {
-  display: grid;
-  grid-template-columns: var(--ad-sidebar-w) minmax(0, 1fr);
+  display: block;
   min-height: 100vh;
-  transition: grid-template-columns 0.2s ease;
 }
 
-.ad-shell.is-collapsed {
-  grid-template-columns: var(--ad-sidebar-collapsed-w) minmax(0, 1fr);
-}
-
-/* Sidebar */
+/* Desktop sidebar is fixed and permanently visible at 1200px and above. */
 .ad-sidebar {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--ad-sidebar-w);
   height: 100vh;
   display: flex;
   flex-direction: column;
@@ -1165,34 +1160,66 @@ button, input, select, textarea {
   display: none;
 }
 
-/* Responsive */
-@media (max-width: 1120px) {
-  .ad-kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Responsive layout
+   Desktop >=1200px: fixed, always-visible sidebar; no menu/collapse controls.
+   Tablet 768-1199px and mobile <768px: off-canvas drawer with scrim. */
+@media (min-width: 1200px) {
+  .ad-main {
+    margin-left: var(--ad-sidebar-w);
   }
-  .ad-grid-2,
-  .ad-grid-equal {
-    grid-template-columns: 1fr;
+  .ad-collapse-btn,
+  .ad-mobile-menu-btn,
+  .ad-scrim {
+    display: none !important;
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1199px) {
   .ad-shell,
   .ad-shell.is-collapsed {
-    grid-template-columns: 1fr;
+    display: block;
+  }
+  .ad-main {
+    margin-left: 0;
   }
   .ad-sidebar {
     position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: min(290px, 86vw);
-    transform: translateX(-100%);
+    inset: 0 auto 0 0;
+    width: min(320px, 86vw);
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    transform: translateX(-105%);
     transition: transform 0.22s ease;
     box-shadow: var(--st-shadow-pop);
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
   .ad-sidebar.is-open {
     transform: translateX(0);
+  }
+  .ad-nav {
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
+  .ad-collapse-btn {
+    display: none;
+  }
+  .ad-mobile-menu-btn {
+    display: grid;
+  }
+  .ad-scrim {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+  }
+  .ad-scrim.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
   }
   .ad-shell.is-collapsed .ad-brand-text,
   .ad-shell.is-collapsed .ad-nav-label,
@@ -1208,19 +1235,45 @@ button, input, select, textarea {
   .ad-shell.is-collapsed .ad-sidebar-head {
     justify-content: space-between;
   }
-  .ad-collapse-btn {
-    display: none;
+  .ad-shell.is-collapsed .ad-nav-item,
+  .ad-shell.is-collapsed .ad-ext-link,
+  .ad-shell.is-collapsed .ad-logout-btn {
+    justify-content: flex-start;
+    padding-inline: 11px;
   }
-  .ad-mobile-menu-btn {
-    display: grid;
+  .ad-shell.is-collapsed .ad-profile {
+    justify-content: flex-start;
+    padding-inline: 8px;
+  }
+  .ad-env-pill {
+    display: none;
   }
   .ad-form-grid,
   .ad-form-grid-3,
   .ad-detail-kv {
     grid-template-columns: 1fr;
   }
-  .ad-env-pill {
+}
+
+@media (max-width: 767px) {
+  .ad-sidebar {
+    width: min(300px, calc(100vw - 48px));
+  }
+  .ad-topbar {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+  .ad-topbar-sub {
     display: none;
+  }
+  .ad-topbar-right {
+    gap: 6px;
+  }
+  .ad-content {
+    padding-inline: 12px;
+  }
+  .ad-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
