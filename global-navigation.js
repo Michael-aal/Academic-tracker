@@ -406,6 +406,9 @@
       item.removeAttribute('data-at-route');
       const label = item.querySelector('span');
       if (!label) { const text = document.createElement('span'); text.textContent = link.textContent.trim(); item.append(text); }
+      const itemLabel = item.querySelector('span')?.textContent.trim() || link.textContent.trim();
+      item.title = itemLabel;
+      item.setAttribute('aria-label', itemLabel);
       if (link.getAttribute('href').split('?')[0] === file) { item.classList.add('is-active'); item.setAttribute('aria-current', 'page'); }
       nav.append(item);
     });
