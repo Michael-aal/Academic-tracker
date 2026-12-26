@@ -365,21 +365,37 @@
   }
 
   function syncSidebarMode() {
-    // The desktop sidebar is fixed and always visible; tablet/mobile use a drawer.
-    shell.classList.remove("is-collapsed");
     if (desktopSidebarMedia.matches) {
       setMobileDrawer(false, { skipFocus: true });
+      sidebar.classList.remove("is-open");
+      scrim.classList.remove("is-open");
       sidebar.setAttribute("aria-hidden", "false");
-      mobileMenuBtn.setAttribute("aria-expanded", "false");
-      mobileMenuBtn.setAttribute("aria-label", "Open navigation menu");
+      sidebar.inert = false;
+      mobileMenuBtn.setAttribute("aria-expanded", String(!shell.classList.contains("is-collapsed")));
+      mobileMenuBtn.setAttribute("aria-label", shell.classList.contains("is-collapsed")
+        ? "Expand navigation" : "Collapse navigation");
       document.body.style.overflow = previousBodyOverflow;
-    } else if (!sidebar.classList.contains("is-open")) {
-      sidebar.setAttribute("aria-hidden", "true");
-      sidebar.inert = true;
+    } else {
+      shell.classList.remove("is-collapsed");
+      if (!sidebar.classList.contains("is-open")) {
+        sidebar.setAttribute("aria-hidden", "true");
+        sidebar.inert = true;
+      }
+      mobileMenuBtn.setAttribute("aria-expanded", String(sidebar.classList.contains("is-open")));
+      mobileMenuBtn.setAttribute("aria-label", sidebar.classList.contains("is-open")
+        ? "Close navigation menu" : "Open navigation menu");
     }
   }
 
-  mobileMenuBtn.addEventListener("click", () => setMobileDrawer(!sidebar.classList.contains("is-open")));
+  mobileMenuBtn.addEventListener("click", () => {
+    if (desktopSidebarMedia.matches) {
+      const collapsed = shell.classList.toggle("is-collapsed");
+      mobileMenuBtn.setAttribute("aria-expanded", String(!collapsed));
+      mobileMenuBtn.setAttribute("aria-label", collapsed ? "Expand navigation" : "Collapse navigation");
+      return;
+    }
+    setMobileDrawer(!sidebar.classList.contains("is-open"));
+  });
   scrim.addEventListener("click", () => setMobileDrawer(false));
   syncSidebarMode();
   if (typeof desktopSidebarMedia.addEventListener === "function") {
@@ -409,6 +425,12 @@
         first.focus();
       }
     }
+  });
+
+  // Keep destinations discoverable when the desktop rail is icon-only.
+  sidebar.querySelectorAll(".ad-nav-item, .ad-ext-link, .ad-logout-btn").forEach(item => {
+    const label = item.querySelector(".ad-nav-label, .ad-ext-label, .ad-profile-meta strong");
+    if (label && label.textContent.trim()) item.setAttribute("title", label.textContent.trim());
   });
 
   document.querySelectorAll("[data-route]").forEach(btn => {
