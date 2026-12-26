@@ -108,7 +108,7 @@
     el.classList.add("at-legacy-header");
     el.setAttribute("aria-hidden","true");
   });
-  document.querySelectorAll(".sidebar, .mobile-nav, .ai-mobile-menu, .uni-sidebar, .uni-nav").forEach(el => {
+  document.querySelectorAll(".mobile-nav, .ai-mobile-menu, .ai-global-nav").forEach(el => {
     el.classList.add("at-legacy-sidebar");
     el.setAttribute("aria-hidden","true");
   });
