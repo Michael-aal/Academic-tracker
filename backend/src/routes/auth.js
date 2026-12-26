@@ -142,10 +142,24 @@ router.post("/admin/login", loginLimiter, async (req, res, next) => {
       ? await bcrypt.compare(password, user.passwordHash)
       : false;
     const adminRole = user && ["ADMIN", "DEVELOPER", "DEV"].includes(String(user.role || "").toUpperCase());
+    const configuredAdminEmail = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+    const configuredAdminPassword = process.env.ADMIN_PASSWORD || "";
+    let configuredPasswordMatches = false;
+
+    // Permit the Render-configured operations credential only for the
+    // configured administrator account. The account must already exist and
+    // have an administrator role; this does not create or promote accounts.
+    if (user && adminRole && configuredAdminEmail &&
+        email === configuredAdminEmail && configuredAdminPassword) {
+      const supplied = Buffer.from(password, "utf8");
+      const expected = Buffer.from(configuredAdminPassword, "utf8");
+      configuredPasswordMatches = supplied.length === expected.length &&
+        require("node:crypto").timingSafeEqual(supplied, expected);
+    }
 
     // Use one generic response so this endpoint does not disclose whether an
     // email belongs to an administrator account.
-    if (!user || !adminRole || !passwordMatches) {
+    if (!user || !adminRole || (!passwordMatches && !configuredPasswordMatches)) {
       return res.status(401).json({ error: "Administrator email or password is incorrect." });
     }
     if (String(user.status || "ACTIVE").toUpperCase() !== "ACTIVE") {
