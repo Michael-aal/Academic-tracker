@@ -441,6 +441,9 @@
     if (restore) sidebarToggle.focus();
   };
   const syncAppSidebar = () => {
+    sidebarToggle.innerHTML = sidebarDesktop.matches
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 9h4M13 13h4"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
     if (sidebarDesktop.matches) {
       appSidebar.classList.remove('is-drawer-open');
       appScrim && appScrim.classList.remove('is-visible');
@@ -486,6 +489,5 @@
   if (activeInstall) activeInstall.addEventListener('click', () => window.ATInstallApp?.());
   sidebarToggle.classList.add('at-sidebar-toggle');
   sidebarToggle.setAttribute('aria-controls', appSidebar.id);
-  sidebarToggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 9h4M13 13h4"/></svg>';
   if (file === 'index.html' || file === 'login.html' || file === 'register.html') document.body.classList.remove('at-has-global-navigation');
 })();
