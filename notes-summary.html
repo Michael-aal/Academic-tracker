@@ -8,7 +8,8 @@
   <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
   <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
   <script src="global-theme.js" data-global-theme defer></script>
-</head><body class="ai-tool-page notes-summary-page">
+  <link rel="stylesheet" href="tool-video-background.css">
+</head><body data-tool-video="notes-summary" class="ai-tool-page notes-summary-page">
 <main class="study-tool-main">
 <a class="tool-back" href="ai-learning.html">← AI Learning</a>
 <section class="study-tool-intro"><span class="tool-eyebrow">STUDY SMARTER</span><h1>Notes <span>Summary</span></h1><p>Choose your subject, enter a topic, add your notes, and get a clear summary. No quiz settings. No extra steps.</p></section>
@@ -29,4 +30,5 @@
 <section id="summary-result" class="tool-card result-card" hidden aria-live="polite"><div class="result-heading"><div><span class="tool-eyebrow">YOUR SUMMARY</span><h2 id="summary-result-title">Summary</h2></div><button id="copy-summary" type="button" class="secondary-tool-button">Copy summary</button></div><div id="summary-output" class="summary-output"></div></section>
 <section class="tool-card summary-history-card" aria-labelledby="summary-history-title"><div class="result-heading"><div><span class="tool-eyebrow">YOUR ACCOUNT</span><h2 id="summary-history-title">Saved summaries</h2></div><span id="summary-history-count" class="summary-meta">0 saved</span></div><div id="summary-history-list" class="summary-history-list"></div><p id="summary-history-empty" class="tool-status">Your saved summaries will appear here.</p></section><p class="tool-disclaimer">AI summaries can miss details. Check important facts against your original notes or textbook.</p>
 </main>
-<script src="notes-summary.js" defer></script><script src="global-navigation.js" defer></script></body></html>
+<script src="notes-summary.js" defer></script><script src="global-navigation.js" defer></script>  <script src="tool-video-background.js" defer></script>
+</body></html>
