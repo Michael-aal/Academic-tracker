@@ -101,3 +101,48 @@ body.dashboard-drawer-open{overflow:hidden}
   body.at-has-global-navigation .uni-shell > .uni-main{width:calc(100% - var(--uni-sidebar-expanded));max-width:none;margin-left:var(--uni-sidebar-expanded);margin-right:0;}
   body.at-has-global-navigation .uni-shell.is-sidebar-collapsed > .uni-main{width:calc(100% - var(--uni-sidebar-collapsed));margin-left:var(--uni-sidebar-collapsed);}
 }
+
+
+/* Desktop polish: remove redundant menu launchers, retain a subtle sidebar control. */
+@media (min-width:1200px){
+  #navigation-menu-trigger,
+  #at-nav-menu-toggle{display:none!important}
+  #dashboard-sidebar-toggle,
+  #uni-sidebar-toggle{
+    display:grid!important;place-items:center;flex:0 0 36px;width:36px;height:36px;
+    padding:0;border:1px solid rgba(167,139,250,.22);border-radius:10px;
+    background:rgba(139,92,246,.09);color:#c4b5fd;
+    box-shadow:none;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+  }
+  #dashboard-sidebar-toggle:hover,
+  #uni-sidebar-toggle:hover{background:rgba(139,92,246,.18);border-color:rgba(167,139,250,.55);color:#fff}
+  #dashboard-sidebar-toggle:focus-visible,
+  #uni-sidebar-toggle:focus-visible{outline:2px solid #a78bfa;outline-offset:3px;box-shadow:0 0 0 4px rgba(139,92,246,.16)}
+  #dashboard-sidebar-toggle svg,
+  #uni-sidebar-toggle svg{width:17px;height:17px}
+}
+@media (max-width:1199px){
+  #dashboard-sidebar-toggle:focus-visible,
+  #uni-sidebar-toggle:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
+}
+
+/* Slim, low-contrast scrollbars keep navigation visually quiet. */
+#student-sidebar .side-nav,
+#uni-sidebar .uni-nav,
+#ad-sidebar .ad-nav{
+  scrollbar-width:thin;
+  scrollbar-color:rgba(167,139,250,.28) transparent;
+  scrollbar-gutter:stable;
+}
+#student-sidebar .side-nav::-webkit-scrollbar,
+#uni-sidebar .uni-nav::-webkit-scrollbar,
+#ad-sidebar .ad-nav::-webkit-scrollbar{width:5px}
+#student-sidebar .side-nav::-webkit-scrollbar-track,
+#uni-sidebar .uni-nav::-webkit-scrollbar-track,
+#ad-sidebar .ad-nav::-webkit-scrollbar-track{background:transparent}
+#student-sidebar .side-nav::-webkit-scrollbar-thumb,
+#uni-sidebar .uni-nav::-webkit-scrollbar-thumb,
+#ad-sidebar .ad-nav::-webkit-scrollbar-thumb{background:rgba(167,139,250,.25);border-radius:99px}
+#student-sidebar .side-nav::-webkit-scrollbar-thumb:hover,
+#uni-sidebar .uni-nav::-webkit-scrollbar-thumb:hover,
+#ad-sidebar .ad-nav::-webkit-scrollbar-thumb:hover{background:rgba(167,139,250,.5)}
