@@ -7,8 +7,7 @@
     : "https://academic-tracker-0b2q.onrender.com")).replace(/\/$/, "");
   const TOKEN_KEY = "academic-tracker-token";
   const USER_KEY = "academic-tracker-user";
-  const COLLAPSE_KEY = "st-admin-sidebar-collapsed";
-  const ADMIN_ROLES = new Set(["ADMIN", "DEVELOPER", "DEV"]);
+    const ADMIN_ROLES = new Set(["ADMIN", "DEVELOPER", "DEV"]);
 
   const ROUTES = {
     overview: { title: "Overview", subtitle: "Real-time platform metrics and recent activity" },
@@ -24,7 +23,7 @@
   const state = {
     route: "overview",
     adminUser: null,
-    prefs: { defaultRangeDays: 30, defaultPageSize: 20, compactTables: false, sidebarCollapsed: false },
+    prefs: { defaultRangeDays: 30, defaultPageSize: 20, compactTables: false },
     overviewDays: 14,
     analyticsDays: 30,
     users: { q: "", status: "ALL", track: "ALL", role: "ALL", sort: "createdAt_desc", page: 1 },
@@ -1444,7 +1443,6 @@
     const rangeSel = el("select", { class: "ad-select" }, [7, 14, 30, 90].map(d => el("option", { value: d, selected: Number(pref.defaultRangeDays) === d, text: `${d} days` })));
     const pageSel = el("select", { class: "ad-select" }, [10, 20, 50, 100].map(s => el("option", { value: s, selected: Number(pref.defaultPageSize) === s, text: `${s} rows per page` })));
     const compactChk = el("input", { type: "checkbox", checked: Boolean(pref.compactTables) });
-    const collapseChk = el("input", { type: "checkbox", checked: Boolean(pref.sidebarCollapsed) });
     const prefBtn = el("button", { class: "ad-btn ad-btn-primary", type: "submit" }, "Save preferences");
     const prefForm = el("form", {
       onSubmit: async e => {
@@ -1457,12 +1455,10 @@
               defaultRangeDays: Number(rangeSel.value),
               defaultPageSize: Number(pageSel.value),
               compactTables: compactChk.checked,
-              sidebarCollapsed: collapseChk.checked
             })
           });
           state.prefs = res.preferences;
           state.analyticsDays = res.preferences.defaultRangeDays === 14 ? 30 : res.preferences.defaultRangeDays;
-          setSidebarCollapsed(res.preferences.sidebarCollapsed);
           toast("Dashboard preferences saved.");
         } catch (err) {
           toast(err.message, true);
