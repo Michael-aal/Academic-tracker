@@ -54,8 +54,7 @@ const DEFAULT_ACADEMIC_CONFIG = {
 const DEFAULT_ADMIN_PREFS = {
   defaultRangeDays: 30,
   defaultPageSize: 20,
-  compactTables: false,
-  sidebarCollapsed: false
+  compactTables: false
 };
 
 const SAFE_USER_SELECT = {
@@ -154,7 +153,7 @@ async function resolveAnnouncementRecipients(audience, targetUserIds = [], clien
     )].slice(0, 200);
     if (!ids.length) return { error: "Select at least one valid recipient." };
     const users = await client.user.findMany({
-      where: { id: { in: ids }, role: { notIn: ADMIN_ROLES } },
+      where: { id: { in: ids }, role: { notIn: ADMIN_ROLES }, status: "ACTIVE" },
       select: { id: true }
     });
     if (users.length !== ids.length) return { error: "One or more selected recipients are invalid." };
@@ -1090,9 +1089,15 @@ router.get("/settings", async (req, res, next) => {
     if (!actor) return res.status(404).json({ error: "Administrator account not found." });
     const prefKey = `admin.preferences.${req.userId}`;
     const prefRow = await prisma.platformSetting.findUnique({ where: { key: prefKey } });
+    const storedPreferences = prefRow?.value && typeof prefRow.value === "object" ? prefRow.value : {};
     const preferences = {
-      ...DEFAULT_ADMIN_PREFS,
-      ...(prefRow?.value && typeof prefRow.value === "object" ? prefRow.value : {})
+      defaultRangeDays: [7, 14, 30, 90].includes(Number(storedPreferences.defaultRangeDays))
+        ? Number(storedPreferences.defaultRangeDays)
+        : DEFAULT_ADMIN_PREFS.defaultRangeDays,
+      defaultPageSize: [10, 20, 50, 100].includes(Number(storedPreferences.defaultPageSize))
+        ? Number(storedPreferences.defaultPageSize)
+        : DEFAULT_ADMIN_PREFS.defaultPageSize,
+      compactTables: storedPreferences.compactTables === true
     };
     res.json({
       profile: {
@@ -1144,8 +1149,7 @@ router.patch("/settings/preferences", sensitiveWriteLimiter, async (req, res, ne
     const defaultRangeDays = [7, 14, 30, 90].includes(Number(req.body?.defaultRangeDays)) ? Number(req.body.defaultRangeDays) : 30;
     const defaultPageSize = [10, 20, 50, 100].includes(Number(req.body?.defaultPageSize)) ? Number(req.body.defaultPageSize) : 20;
     const compactTables = req.body?.compactTables === true;
-    const sidebarCollapsed = req.body?.sidebarCollapsed === true;
-    const preferences = { defaultRangeDays, defaultPageSize, compactTables, sidebarCollapsed };
+    const preferences = { defaultRangeDays, defaultPageSize, compactTables };
     const actor = await getActor(req.userId);
     const key = `admin.preferences.${req.userId}`;
     await prisma.platformSetting.upsert({
