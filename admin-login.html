@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0812">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Secure administrator sign-in for Study Tracer.">
+  <link rel="stylesheet" href="admin-login.css">
+  <title>Administrator Sign in · Study Tracer</title>
+</head>
+<body>
+  <main class="admin-auth-shell">
+    <section class="admin-auth-aside" aria-label="Administrator portal">
+      <a class="admin-auth-brand" href="index.html"><span class="brand-mark">S</span><span>Study Tracer</span></a>
+      <div class="admin-auth-message">
+        <span class="eyebrow">RESTRICTED ACCESS</span>
+        <h1>Manage the platform.<br><span>Protect the progress.</span></h1>
+        <p>The administrator portal is a separate entry point for authorised Study Tracer administrators.</p>
+        <div class="security-note"><span aria-hidden="true">◇</span><span>Administrator permissions are verified securely by the API before access is granted.</span></div>
+      </div>
+      <p class="aside-foot">Study Tracer · Administration</p>
+    </section>
+    <section class="admin-auth-main">
+      <form class="admin-auth-card" id="admin-login-form" novalidate>
+        <a class="mobile-brand" href="index.html"><span class="brand-mark">S</span> Study Tracer</a>
+        <a class="back-link" href="login.html">← Student sign in</a>
+        <div class="eyebrow">ADMINISTRATOR PORTAL</div>
+        <h2>Welcome back.</h2>
+        <p class="intro">Sign in with your authorised administrator account.</p>
+        <label class="field" for="admin-email">Administrator email
+          <input id="admin-email" name="email" type="email" autocomplete="username" maxlength="254" placeholder="admin@example.com" required>
+        </label>
+        <label class="field" for="admin-password">Password
+          <span class="password-field"><input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="toggle-password" aria-label="Show password" aria-pressed="false">Show</button></span>
+        </label>
+        <p class="form-message error" id="form-error" role="alert" aria-live="polite"></p>
+        <button class="submit-button" id="submit-button" type="submit"><span>Sign in to Admin Console</span><span aria-hidden="true">→</span></button>
+        <p class="footnote">Access is limited to approved administrator accounts. <a href="login.html">Return to regular login</a>.</p>
+      </form>
+    </section>
+  </main>
+  <script src="admin-login.js"></script>
+</body>
+</html>
