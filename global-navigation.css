@@ -552,7 +552,7 @@ html[data-theme="dark"] .at-notification-toast{--at-menu-surface:#171123;--at-me
 .at-app-sidebar-scrim{display:none}
 .at-app-sidebar-link:focus-visible,.at-app-sidebar-footer a:focus-visible,.at-app-sidebar-footer button:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
 .at-has-generated-sidebar{padding-left:var(--at-sidebar-expanded);transition:padding-left .22s ease}
-.at-has-generated-sidebar .at-global-header{width:calc(100% + var(--at-sidebar-expanded));margin-left:calc(-1 * var(--at-sidebar-expanded))}
+.at-has-generated-sidebar .at-global-header{width:100%;margin-left:0}
 .at-has-generated-sidebar.at-sidebar-desktop .at-app-sidebar.is-collapsed{width:var(--at-sidebar-collapsed);padding-inline:10px}
 .at-has-generated-sidebar.at-sidebar-desktop .at-app-sidebar.is-collapsed .at-app-sidebar-brand{justify-content:center;padding-inline:0}
 .at-has-generated-sidebar.at-sidebar-desktop .at-app-sidebar.is-collapsed .at-app-sidebar-brand>span:last-child,
@@ -561,7 +561,7 @@ html[data-theme="dark"] .at-notification-toast{--at-menu-surface:#171123;--at-me
 .at-has-generated-sidebar.at-sidebar-desktop .at-app-sidebar.is-collapsed .at-app-sidebar-link,
 .at-has-generated-sidebar.at-sidebar-desktop .at-app-sidebar.is-collapsed .at-app-sidebar-footer a{justify-content:center;padding-inline:0}
 .at-has-generated-sidebar.at-sidebar-desktop:has(.at-app-sidebar.is-collapsed){padding-left:var(--at-sidebar-collapsed)}
-.at-has-generated-sidebar.at-sidebar-desktop:has(.at-app-sidebar.is-collapsed) .at-global-header{width:calc(100% + var(--at-sidebar-collapsed));margin-left:calc(-1 * var(--at-sidebar-collapsed))}
+.at-has-generated-sidebar.at-sidebar-desktop:has(.at-app-sidebar.is-collapsed) .at-global-header{width:100%;margin-left:0}
 #at-nav-menu-toggle.at-sidebar-toggle{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;padding:0;border:1px solid rgba(167,139,250,.2);border-radius:11px;color:#d8ccff;background:rgba(139,92,246,.09)}
 #at-nav-menu-toggle.at-sidebar-toggle:hover{color:#fff;background:rgba(139,92,246,.18);border-color:rgba(167,139,250,.48)}
 #at-nav-menu-toggle.at-sidebar-toggle:focus-visible{outline:2px solid #a78bfa;outline-offset:3px;box-shadow:0 0 0 4px rgba(139,92,246,.14)}
@@ -584,3 +584,13 @@ html[data-theme="dark"] .at-notification-toast{--at-menu-surface:#171123;--at-me
   #at-nav-menu-toggle.at-sidebar-toggle{flex-basis:40px;width:40px;height:40px}
 }
 @media(prefers-reduced-motion:reduce){.at-app-sidebar,.at-has-generated-sidebar,.at-has-generated-sidebar .at-global-header{transition:none!important}}
+
+/* Keep the global header beside, never on top of, the persistent desktop sidebar. */
+@media(min-width:1200px){
+  body.at-has-native-sidebar .at-global-header{margin-left:var(--student-sidebar-expanded);width:calc(100% - var(--student-sidebar-expanded))}
+  body.at-has-native-sidebar:has(.uni-shell) .at-global-header{margin-left:var(--uni-sidebar-expanded);width:calc(100% - var(--uni-sidebar-expanded))}
+  body.at-has-native-sidebar:has(.app-shell.is-sidebar-collapsed) .at-global-header{margin-left:var(--student-sidebar-collapsed);width:calc(100% - var(--student-sidebar-collapsed))}
+  body.at-has-native-sidebar:has(.uni-shell.is-sidebar-collapsed) .at-global-header{margin-left:var(--uni-sidebar-collapsed);width:calc(100% - var(--uni-sidebar-collapsed))}
+  body.at-has-generated-sidebar.at-sidebar-desktop:has(.at-app-sidebar.is-collapsed){padding-left:var(--at-sidebar-collapsed)}
+}
+body.at-app-sidebar-open{overflow:hidden}
