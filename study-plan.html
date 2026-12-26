@@ -5,8 +5,9 @@
   <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
   <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
   <script src="global-theme.js" data-global-theme defer></script>
+  <link rel="stylesheet" href="tool-video-background.css">
 </head>
-<body class="study-planner-page"><main class="study-tool-main">
+<body data-tool-video="study-plan" class="study-planner-page"><main class="study-tool-main">
 <a class="tool-back" href="ai-learning.html">← AI Learning</a>
 <section class="study-tool-intro"><span class="tool-eyebrow">YOUR TIME, YOUR PLAN</span><h1>Study <span>Planner</span></h1><p>Plan when you will study and get reminders. This is a schedule tool—not a quiz generator.</p></section>
 
@@ -42,4 +43,5 @@
 <div class="planner-filters"><button type="button" data-planner-filter="upcoming" class="active">Upcoming</button><button type="button" data-planner-filter="all">All sessions</button><button type="button" data-planner-filter="completed">Completed</button></div>
 <div id="planner-session-list" class="planner-session-list"></div></section>
 </section><p class="tool-disclaimer">Reminder delivery depends on browser permission, device settings, and whether the app can run. For dependable reminders when the site is closed, server-backed push scheduling is needed.</p>
-</main><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script><script src="study-planner.js" defer></script><script src="global-navigation.js" defer></script></body></html>
+</main><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script><script src="study-planner.js" defer></script><script src="global-navigation.js" defer></script>  <script src="tool-video-background.js" defer></script>
+</body></html>
