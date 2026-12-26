@@ -270,7 +270,7 @@
   function clearSessionAndRedirect() {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
-    window.location.replace("login.html");
+    window.location.replace("admin-login.html");
   }
 
   async function api(path, options = {}) {
