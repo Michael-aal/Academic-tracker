@@ -343,6 +343,8 @@
     sidebar.classList.toggle("is-open", val);
     scrim.classList.toggle("is-open", val);
     sidebar.setAttribute("aria-hidden", String(!desktop && !val));
+    // aria-hidden alone does not remove off-canvas controls from keyboard navigation.
+    sidebar.inert = !desktop && !val;
     scrim.setAttribute("aria-hidden", String(!val));
     mobileMenuBtn.setAttribute("aria-expanded", String(val));
     mobileMenuBtn.setAttribute("aria-label", val ? "Close navigation menu" : "Open navigation menu");
@@ -373,6 +375,7 @@
       document.body.style.overflow = previousBodyOverflow;
     } else if (!sidebar.classList.contains("is-open")) {
       sidebar.setAttribute("aria-hidden", "true");
+      sidebar.inert = true;
     }
   }
 
