@@ -1,20 +1,68 @@
-/* Lazy, accessible video atmospheres for Study Tracer tool pages.
-   Decorative only: no audio, controls, or interaction with learning workflows. */
+/* Purpose-led video backgrounds for Study Tracer tools.
+   Each clip demonstrates the activity the tool is designed to support. */
 (() => {
   "use strict";
   const clips = {
-    "ai-learning": { selector: ".ai-hub-hero", id: "15864645", poster: "assets/hero-study-tracer.jpg" },
-    "ai-quiz-setup": { selector: ".ai-tool-page-hero", id: "6550419", poster: "assets/focused-study.jpg" },
-    "ai-tutor": { selector: ".tutor-heading", id: "9489684", poster: "assets/hero-study-tracer.jpg" },
-    "educational-videos": { selector: ".ev-hero", id: "8199397", poster: "assets/focused-study.jpg" },
-    "english-studio": { selector: ".english-hero", id: "6929073", poster: "assets/tracking-progress.jpg" },
-    "exam-simulator": { selector: ".hero", id: "7778499", poster: "assets/focused-study.jpg" },
-    "level-up": { selector: ".level-hero", id: "9569684", poster: "assets/tracking-progress.jpg" },
-    "memory-mastery": { selector: ".mm-hero", id: "8499702", poster: "assets/focused-study.jpg" },
-    "notes-summary": { selector: ".study-tool-intro", id: "9489689", poster: "assets/hero-study-tracer.jpg" },
-    "notes": { selector: ".notes-hero", id: "6929085", poster: "assets/focused-study.jpg" },
-    "quiz": { selector: ".quiz-page-heading", id: "9570403", poster: "assets/tracking-progress.jpg" },
-    "study-plan": { selector: ".study-tool-intro", id: "6549659", poster: "assets/hero-study-tracer.jpg" }
+    "ai-learning": {
+      selector: ".ai-hub-hero", id: "8342754",
+      purpose: "Explore focused learning tools and study with guidance",
+      poster: "assets/hero-study-tracer.jpg"
+    },
+    "ai-quiz-setup": {
+      selector: ".ai-tool-page-hero", id: "6672301",
+      purpose: "Create practice questions and test what you understand",
+      poster: "assets/focused-study.jpg"
+    },
+    "ai-tutor": {
+      selector: ".tutor-heading", id: "6985427",
+      purpose: "Get a lesson explained with clear teaching and examples",
+      poster: "assets/hero-study-tracer.jpg"
+    },
+    "educational-videos": {
+      selector: ".ev-hero", id: "7189797",
+      purpose: "Watch a lesson and learn directly from educational videos",
+      poster: "assets/focused-study.jpg"
+    },
+    "english-studio": {
+      selector: ".english-hero", id: "6929053",
+      purpose: "Practise English, grammar and communication skills",
+      poster: "assets/tracking-progress.jpg"
+    },
+    "exam-simulator": {
+      selector: ".hero", id: "6672302",
+      purpose: "Practise answering questions in an exam-style session",
+      poster: "assets/focused-study.jpg"
+    },
+    "level-up": {
+      selector: ".level-hero", id: "8199326",
+      purpose: "Track your learning milestones and celebrate progress",
+      poster: "assets/tracking-progress.jpg"
+    },
+    "memory-mastery": {
+      selector: ".mm-hero", id: "8655758",
+      purpose: "Use flashcards to recall and review what you have learned",
+      poster: "assets/focused-study.jpg"
+    },
+    "notes-summary": {
+      selector: ".study-tool-intro", id: "9198204",
+      purpose: "Turn long study material into shorter, clearer summaries",
+      poster: "assets/hero-study-tracer.jpg"
+    },
+    "notes": {
+      selector: ".notes-hero", id: "3957959",
+      purpose: "Write, organise and keep your personal study notes",
+      poster: "assets/focused-study.jpg"
+    },
+    "quiz": {
+      selector: ".quiz-page-heading", id: "7014807",
+      purpose: "Answer practice questions and check your understanding",
+      poster: "assets/tracking-progress.jpg"
+    },
+    "study-plan": {
+      selector: ".study-tool-intro", id: "7844929",
+      purpose: "Arrange your subjects and study sessions on a schedule",
+      poster: "assets/hero-study-tracer.jpg"
+    }
   };
 
   const pageKey = document.body && document.body.dataset.toolVideo;
@@ -49,6 +97,12 @@
   scrim.className = "tool-video-scrim";
   media.append(video, scrim);
   hero.prepend(media);
+
+  const context = document.createElement("p");
+  context.className = "tool-video-purpose";
+  context.textContent = `IN ACTION · ${clip.purpose}`;
+  context.setAttribute("aria-label", clip.purpose);
+  hero.insertBefore(context, hero.children[1] || null);
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
