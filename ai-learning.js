@@ -6,7 +6,8 @@
 
   const $ = id => document.getElementById(id);
   const ACCOUNT_KEY = (() => { try { return JSON.parse(localStorage.getItem("academic-tracker-user") || "{}").id || "account"; } catch { return "account"; } })();
-  const ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY;
+  const QUIZ_MODE = new URLSearchParams(window.location.search).get("mode") === "revision" ? "revision" : "normal";
+  const ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY + ":" + QUIZ_MODE;
   const state = { action: "tutor", answer: "", conversation: [], conversationId: null, quiz: null, attemptId: null, index: 0, selected: {}, answered: {}, submitted: false, result: null };
   const taskCopy = {
     tutor: { title: "Talk to your AI tutor", description: "Ask questions, paste your class notes, and keep asking until it makes sense.", label: "What should we learn together?", placeholder: "Ask a question, paste your notes, or ask me to explain something more simply…", button: "Ask tutor", result: "Your tutoring conversation" },
@@ -147,6 +148,14 @@
     $("result-title").textContent = copy.result;
     const quizOptions = $("quiz-options");
     if (quizOptions) quizOptions.hidden = action !== "quiz";
+    if (action === "quiz") {
+      const heading = document.querySelector(".ai-tool-page-hero h1");
+      const description = document.querySelector(".ai-tool-page-hero p:not(.back-link)");
+      if (heading) heading.textContent = QUIZ_MODE === "revision" ? "Revision Quiz" : "Normal Quiz";
+      if (description) description.textContent = QUIZ_MODE === "revision"
+        ? "Turn your lesson notes and selected topics into a focused revision session."
+        : "Create an independent practice quiz for any subject or topic you want to understand better.";
+    }
     $("copy-result").hidden = action === "quiz";
     $("content").value = "";
     $("char-count").textContent = "0 / 12,000 characters";
@@ -442,6 +451,7 @@
         method: "POST",
         body: JSON.stringify({
           action: state.action,
+          quizMode: state.action === "quiz" ? QUIZ_MODE : undefined,
           subject: ($("subject")?.value || "").trim(),
           topic,
           content: requestContent,
@@ -459,7 +469,7 @@
           throw new Error("The quiz service returned incomplete data. Please try once more. If it keeps happening, the backend deployment needs updating.");
         }
         localStorage.setItem(ATTEMPT_KEY, data.attemptId);
-        window.location.assign("quiz.html?attempt=" + encodeURIComponent(data.attemptId));
+        window.location.assign("quiz.html?mode=" + encodeURIComponent(QUIZ_MODE) + "&attempt=" + encodeURIComponent(data.attemptId));
         return;
       } else {
         state.answer = data.answer || "No response was returned.";
