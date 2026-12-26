@@ -4,12 +4,22 @@ const rateLimit = require("express-rate-limit");
 const { requireAuth } = require("../middleware/auth");
 const { requireAdmin } = require("../middleware/admin");
 const { prisma } = require("../prisma");
+const { writeAuditLog } = require("../audit");
 
 const router = express.Router();
 const announcementLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: "draft-7", legacyHeaders: false, message: { error: "Too many announcements. Please wait before publishing another." } });
 const CATEGORIES = new Set(["ANNOUNCEMENT", "UPDATE", "MAINTENANCE"]);
 
 router.use(requireAuth);
+
+async function getUnpublishedAnnouncementIds() {
+  if (!prisma.announcement?.findMany) return new Set();
+  const rows = await prisma.announcement.findMany({
+    where: { status: "UNPUBLISHED" },
+    select: { id: true }
+  });
+  return new Set(rows.map(row => row.id));
+}
 
 router.get("/", async (req, res, next) => {
   try {
@@ -25,11 +35,28 @@ router.get("/", async (req, res, next) => {
     const unreadWhere = { userId: req.userId, readAt: null };
     if (context === "preproom") unreadWhere.category = "SOCIAL";
     else if (context === "tracker") unreadWhere.category = { notIn: ["SOCIAL", "PAYMENT", "SUBSCRIPTION", "AI_CREDITS"] };
-    const [notifications, unreadCount] = await Promise.all([
+
+    const [notifications, unpublishedIds] = await Promise.all([
       prisma.notification.findMany({ where, orderBy: { createdAt: "desc" }, take: limit }),
-      prisma.notification.count({ where: unreadWhere })
+      getUnpublishedAnnouncementIds()
     ]);
-    const safeNotifications = notifications.map(notification => {
+
+    const visible = unpublishedIds.size
+      ? notifications.filter(item => !unpublishedIds.has(item.metadata?.announcementId))
+      : notifications;
+
+    let unreadCount;
+    if (unpublishedIds.size) {
+      const unreadRows = await prisma.notification.findMany({
+        where: unreadWhere,
+        select: { id: true, metadata: true }
+      });
+      unreadCount = unreadRows.filter(item => !unpublishedIds.has(item.metadata?.announcementId)).length;
+    } else {
+      unreadCount = await prisma.notification.count({ where: unreadWhere });
+    }
+
+    const safeNotifications = visible.map(notification => {
       const { userId, createdById, ...safeNotification } = notification;
       const metadata = safeNotification.metadata && typeof safeNotification.metadata === "object" ? { ...safeNotification.metadata } : {};
       delete metadata.userId;
@@ -86,13 +113,30 @@ router.post("/admin/send", announcementLimiter, requireAdmin, async (req, res, n
     if (audience === "SELECTED" && !userIds.length) return res.status(400).json({ error: "Select at least one recipient." });
 
     const recipients = await prisma.user.findMany({
-      where: audience === "ALL" ? { role: { not: "ADMIN" } } : { id: { in: userIds }, role: { not: "ADMIN" } },
+      where: audience === "ALL"
+        ? { role: { notIn: ["ADMIN", "DEVELOPER", "DEV"] }, status: "ACTIVE" }
+        : { id: { in: userIds }, role: { notIn: ["ADMIN", "DEVELOPER", "DEV"] } },
       select: { id: true }
     });
     if (audience === "SELECTED" && recipients.length !== userIds.length) {
       return res.status(400).json({ error: "One or more selected recipients are invalid." });
     }
     if (!recipients.length) return res.status(400).json({ error: "There are no eligible recipients for this announcement." });
+
+    const actor = await prisma.user.findUnique({ where: { id: req.userId }, select: { id: true, email: true, role: true } });
+    const announcement = await prisma.announcement.create({
+      data: {
+        title,
+        body,
+        category,
+        audience,
+        targetUserIds: audience === "SELECTED" ? userIds : null,
+        status: "PUBLISHED",
+        publishedAt: new Date(),
+        recipientCount: recipients.length,
+        createdById: req.userId
+      }
+    });
 
     let sent = 0;
     for (let index = 0; index < recipients.length; index += 500) {
@@ -104,12 +148,20 @@ router.post("/admin/send", announcementLimiter, requireAdmin, async (req, res, n
           title,
           body,
           category,
-          metadata: { audience }
+          metadata: { audience, announcementId: announcement.id }
         }))
       });
       sent += result.count;
     }
-    res.status(201).json({ ok: true, sent, audience });
+    await writeAuditLog(prisma, {
+      actor,
+      action: "ANNOUNCEMENT_PUBLISHED",
+      targetType: "ANNOUNCEMENT",
+      targetId: announcement.id,
+      summary: `Published "${title}" to ${sent} recipient(s) (${audience}).`,
+      metadata: { category, audience, recipientCount: sent }
+    });
+    res.status(201).json({ ok: true, sent, audience, announcementId: announcement.id });
   } catch (error) { next(error); }
 });
 

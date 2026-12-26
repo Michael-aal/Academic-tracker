@@ -13,6 +13,11 @@ model User {
   email                 String                @unique @db.VarChar(254)
   passwordHash          String                @map("password_hash")
   role                  String                @default("USER") @db.VarChar(20)
+  status                String                @default("ACTIVE") @db.VarChar(20)
+  suspendedAt           DateTime?             @map("suspended_at")
+  suspensionReason      String?               @map("suspension_reason") @db.VarChar(500)
+  lastLoginAt           DateTime?             @map("last_login_at")
+  lastActiveAt          DateTime?             @map("last_active_at")
   sessionVersion        Int                   @default(0) @map("session_version")
   educationTrack        String                @default("SECONDARY") @map("education_track") @db.VarChar(20)
   institutionName       String?               @map("institution_name") @db.VarChar(160)
@@ -36,7 +41,14 @@ model User {
   aiUsageRecords        AiUsageRecord[]
   notifications         Notification[]          @relation("NotificationRecipient")
   sentNotifications    Notification[]          @relation("NotificationCreator")
+  recoveryRequests      PasswordRecoveryRequest[] @relation("RecoveryTarget")
+  reviewedRecoveries    PasswordRecoveryRequest[] @relation("RecoveryReviewer")
+  auditLogs             AdminAuditLog[]         @relation("AuditActor")
+  announcements         Announcement[]          @relation("AnnouncementCreator")
+  updatedSettings       PlatformSetting[]       @relation("SettingUpdater")
 
+  @@index([status])
+  @@index([createdAt])
   @@map("users")
 }
 
@@ -597,4 +609,78 @@ model ChallengeMessage {
   challenge   Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
   @@index([challengeId, teamKey, createdAt])
   @@map("challenge_messages")
+}
+
+model PasswordRecoveryRequest {
+  id                  String    @id @default(cuid())
+  requestedEmail      String    @map("requested_email") @db.VarChar(254)
+  userId              String?   @map("user_id")
+  status              String    @default("PENDING") @db.VarChar(20)
+  requesterNote       String?   @map("requester_note") @db.VarChar(500)
+  verificationMethod  String?   @map("verification_method") @db.VarChar(80)
+  adminNote           String?   @map("admin_note") @db.VarChar(500)
+  reviewedById        String?   @map("reviewed_by_id")
+  reviewedAt          DateTime? @map("reviewed_at")
+  resetTokenHash      String?   @unique @map("reset_token_hash") @db.VarChar(64)
+  resetTokenExpiresAt DateTime? @map("reset_token_expires_at")
+  usedAt              DateTime? @map("used_at")
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+  user                User?     @relation("RecoveryTarget", fields: [userId], references: [id], onDelete: SetNull)
+  reviewedBy          User?     @relation("RecoveryReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([requestedEmail, createdAt])
+  @@index([userId])
+  @@map("password_recovery_requests")
+}
+
+model AdminAuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?  @map("actor_id")
+  actorEmail String   @map("actor_email") @db.VarChar(254)
+  actorRole  String   @map("actor_role") @db.VarChar(20)
+  action     String   @db.VarChar(60)
+  targetType String   @map("target_type") @db.VarChar(40)
+  targetId   String   @map("target_id") @db.VarChar(120)
+  summary    String   @db.VarChar(500)
+  metadata   Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([action, createdAt])
+  @@index([targetType, targetId])
+  @@index([actorId])
+  @@map("admin_audit_logs")
+}
+
+model Announcement {
+  id             String    @id @default(cuid())
+  title          String    @db.VarChar(120)
+  body           String    @db.VarChar(4000)
+  category       String    @default("ANNOUNCEMENT") @db.VarChar(30)
+  audience       String    @default("ALL") @db.VarChar(20)
+  targetUserIds  Json?     @map("target_user_ids")
+  status         String    @default("DRAFT") @db.VarChar(20)
+  publishedAt    DateTime? @map("published_at")
+  unpublishedAt  DateTime? @map("unpublished_at")
+  recipientCount Int       @default(0) @map("recipient_count")
+  createdById    String?   @map("created_by_id")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  createdBy      User?     @relation("AnnouncementCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@map("announcements")
+}
+
+model PlatformSetting {
+  key         String   @id @db.VarChar(80)
+  value       Json
+  updatedById String?  @map("updated_by_id")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  updatedBy   User?    @relation("SettingUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@map("platform_settings")
 }

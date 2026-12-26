@@ -6,6 +6,7 @@ const { Prisma } = require("@prisma/client");
 const { prisma } = require("../prisma");
 const { requireAuth } = require("../middleware/auth");
 const { cleanString, TERMS } = require("../validation");
+const { writeAuditLog } = require("../audit");
 const router = express.Router();
 
 // Count failed logins rather than successful ones so legitimate users are not
@@ -28,6 +29,7 @@ const registrationLimiter = rateLimit({
 
 const publicUser = user => ({
   id: user.id, name: user.name, email: user.email, role: user.role,
+  status: user.status || "ACTIVE",
   isAdmin: ["ADMIN", "DEVELOPER", "DEV"].includes(String(user.role || "").toUpperCase()),
   educationTrack: user.educationTrack || "SECONDARY",
   institutionName: user.institutionName || null,
@@ -36,6 +38,8 @@ const publicUser = user => ({
   currentAcademicYear: user.currentAcademicYear,
   currentTerm: user.currentTerm,
   currentSemester: user.currentSemester || "Semester 1",
+  lastLoginAt: user.lastLoginAt || null,
+  lastActiveAt: user.lastActiveAt || null,
   createdAt: user.createdAt
 });
 function issueToken(userId, sessionVersion = 0) {
@@ -108,7 +112,18 @@ router.post("/login", loginLimiter, async (req, res, next) => {
     if (!databasePasswordMatches && !configuredPasswordMatches) {
       return res.status(401).json({ error: "Email or password is incorrect." });
     }
-    return res.json({ token: issueToken(user.id, user.sessionVersion), user: publicUser(user) });
+    if (String(user.status || "ACTIVE").toUpperCase() === "SUSPENDED") {
+      return res.status(403).json({
+        error: "This account has been suspended. Please contact an administrator.",
+        code: "ACCOUNT_SUSPENDED"
+      });
+    }
+    const now = new Date();
+    const updatedUser = await prisma.user.update({
+      where: { id: user.id },
+      data: { lastLoginAt: now, lastActiveAt: now }
+    }).catch(() => user);
+    return res.json({ token: issueToken(updatedUser.id, updatedUser.sessionVersion), user: publicUser(updatedUser) });
   } catch (error) { next(error); }
 });
 router.post("/logout", requireAuth, async (req, res, next) => {
@@ -314,6 +329,126 @@ router.post("/admin/bootstrap", bootstrapVerifyLimiter, async (req, res, next) =
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") {
       return res.status(409).json({ error: "Administrator setup is being completed by another request. Please try again." });
+    }
+    next(error);
+  }
+});
+
+const recoveryRequestLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { error: "Too many password recovery requests. Please wait before trying again." }
+});
+const recoveryResetLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { error: "Too many password reset attempts. Please try again later." }
+});
+
+// Public admin-assisted password recovery request.
+// Always returns an identical 202 response so callers cannot enumerate emails.
+router.post("/recovery-request", recoveryRequestLimiter, async (req, res, next) => {
+  res.set("Cache-Control", "no-store");
+  try {
+    const email = cleanString(req.body?.email, 254).toLowerCase();
+    const note = cleanString(req.body?.note, 500) || null;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: "Enter a valid email address." });
+    }
+    const genericMessage = "If an account matches that email, your recovery request has been submitted for administrator review. Contact your administrator to verify your identity.";
+
+    const user = await prisma.user.findFirst({
+      where: { email: { equals: email, mode: "insensitive" } },
+      select: { id: true }
+    });
+    const recentDuplicate = await prisma.passwordRecoveryRequest.findFirst({
+      where: {
+        requestedEmail: email,
+        status: "PENDING",
+        createdAt: { gte: new Date(Date.now() - 15 * 60 * 1000) }
+      },
+      select: { id: true }
+    });
+    if (!recentDuplicate) {
+      await prisma.passwordRecoveryRequest.create({
+        data: {
+          requestedEmail: email,
+          userId: user?.id || null,
+          status: "PENDING",
+          requesterNote: note
+        }
+      });
+    }
+    return res.status(202).json({ ok: true, message: genericMessage });
+  } catch (error) { next(error); }
+});
+
+// Complete an admin-approved, time-limited, single-use password reset token.
+router.post("/recovery-reset", recoveryResetLimiter, async (req, res, next) => {
+  res.set("Cache-Control", "no-store");
+  try {
+    const rawToken = typeof req.body?.token === "string" ? req.body.token.trim() : "";
+    const newPassword = req.body?.newPassword;
+    if (!rawToken || rawToken.length < 32 || rawToken.length > 128) {
+      return res.status(400).json({ error: "This reset link is invalid or incomplete." });
+    }
+    if (typeof newPassword !== "string" || newPassword.length < 10 || Buffer.byteLength(newPassword, "utf8") > 72) {
+      return res.status(400).json({ error: "New password must be at least 10 characters and no more than 72 UTF-8 bytes." });
+    }
+
+    const tokenHash = crypto.createHash("sha256").update(rawToken, "utf8").digest("hex");
+    const newPasswordHash = await bcrypt.hash(newPassword, 12);
+
+    const outcome = await prisma.$transaction(async tx => {
+      const request = await tx.passwordRecoveryRequest.findUnique({
+        where: { resetTokenHash: tokenHash },
+        include: { user: { select: { id: true, email: true, role: true, status: true } } }
+      });
+      if (!request || request.status !== "APPROVED" || request.usedAt || !request.userId || !request.user) {
+        return { status: "invalid" };
+      }
+      if (!request.resetTokenExpiresAt || request.resetTokenExpiresAt.getTime() <= Date.now()) {
+        await tx.passwordRecoveryRequest.update({
+          where: { id: request.id },
+          data: { status: "EXPIRED", resetTokenHash: null }
+        });
+        return { status: "expired" };
+      }
+      if (String(request.user.status || "ACTIVE").toUpperCase() === "SUSPENDED") {
+        return { status: "suspended" };
+      }
+      const now = new Date();
+      await tx.user.update({
+        where: { id: request.userId },
+        data: { passwordHash: newPasswordHash, sessionVersion: { increment: 1 } }
+      });
+      await tx.passwordRecoveryRequest.update({
+        where: { id: request.id },
+        data: { status: "USED", usedAt: now, resetTokenHash: null }
+      });
+      await writeAuditLog(tx, {
+        actor: { id: request.user.id, email: request.user.email, role: request.user.role },
+        action: "PASSWORD_RECOVERY_COMPLETED",
+        targetType: "USER",
+        targetId: request.user.id,
+        summary: "User completed an admin-approved password recovery reset; all previous sessions were revoked.",
+        metadata: { recoveryRequestId: request.id }
+      });
+      return { status: "ok" };
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+
+    if (outcome.status === "expired") return res.status(400).json({ error: "This reset link has expired. Submit a new recovery request." });
+    if (outcome.status === "suspended") return res.status(403).json({ error: "This account is currently suspended. Contact an administrator." });
+    if (outcome.status !== "ok") return res.status(400).json({ error: "This reset link is invalid or has already been used." });
+
+    return res.json({ ok: true, message: "Your password has been updated. Sign in with your new password." });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") {
+      return res.status(409).json({ error: "This reset link is already being processed. Please try again." });
     }
     next(error);
   }
