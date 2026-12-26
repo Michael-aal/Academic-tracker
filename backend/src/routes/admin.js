@@ -146,14 +146,14 @@ async function getAcademicConfig() {
   };
 }
 
-async function resolveAnnouncementRecipients(audience, targetUserIds = []) {
+async function resolveAnnouncementRecipients(audience, targetUserIds = [], client = prisma) {
   if (audience === "SELECTED") {
     const ids = [...new Set(
       (Array.isArray(targetUserIds) ? targetUserIds : [])
         .filter(id => typeof id === "string" && id.trim().length > 0)
     )].slice(0, 200);
     if (!ids.length) return { error: "Select at least one valid recipient." };
-    const users = await prisma.user.findMany({
+    const users = await client.user.findMany({
       where: { id: { in: ids }, role: { notIn: ADMIN_ROLES } },
       select: { id: true }
     });
@@ -163,7 +163,7 @@ async function resolveAnnouncementRecipients(audience, targetUserIds = []) {
   const where = { role: { notIn: ADMIN_ROLES }, status: "ACTIVE" };
   if (audience === "SECONDARY") where.educationTrack = "SECONDARY";
   if (audience === "HIGHER") where.educationTrack = "HIGHER";
-  const users = await prisma.user.findMany({ where, select: { id: true } });
+  const users = await client.user.findMany({ where, select: { id: true } });
   return { recipients: users, normalizedIds: null };
 }
 
@@ -936,53 +936,87 @@ router.patch("/announcements/:id", sensitiveWriteLimiter, async (req, res, next)
 router.post("/announcements/:id/publish", sensitiveWriteLimiter, async (req, res, next) => {
   try {
     const id = cleanString(req.params.id, 64);
-    const existing = await prisma.announcement.findUnique({ where: { id } });
-    if (!existing) return res.status(404).json({ error: "Announcement not found." });
-    if (existing.status === "PUBLISHED") return res.status(409).json({ error: "This announcement is already published." });
-
-    const resolved = await resolveAnnouncementRecipients(existing.audience, existing.targetUserIds);
-    if (resolved.error) return res.status(400).json({ error: resolved.error });
-    if (!resolved.recipients.length) return res.status(400).json({ error: "No eligible recipients match the selected audience." });
-
     const actor = await getActor(req.userId);
-    const alreadySent = existing.publishedAt !== null;
-    let sent = existing.recipientCount;
 
-    if (!alreadySent) {
-      sent = 0;
-      for (let i = 0; i < resolved.recipients.length; i += 500) {
-        const batch = resolved.recipients.slice(i, i + 500);
-        const created = await prisma.notification.createMany({
-          data: batch.map(user => ({
-            userId: user.id,
-            createdById: req.userId,
-            title: existing.title,
-            body: existing.body,
-            category: existing.category,
-            metadata: { audience: existing.audience, announcementId: existing.id }
-          }))
-        });
-        sent += created.count;
+    // Lock and re-read the announcement inside one transaction. This prevents
+    // concurrent publish requests from creating duplicate notification rows.
+    const outcome = await prisma.$transaction(async tx => {
+      await tx.$queryRaw`SELECT "id" FROM "announcements" WHERE "id" = ${id} FOR UPDATE`;
+      const existing = await tx.announcement.findUnique({ where: { id } });
+      if (!existing) return { errorStatus: 404, error: "Announcement not found." };
+      if (existing.status === "PUBLISHED") {
+        return { alreadyPublished: true, announcement: existing };
       }
+
+      const resolved = await resolveAnnouncementRecipients(existing.audience, existing.targetUserIds, tx);
+      if (resolved.error) return { errorStatus: 400, error: resolved.error };
+      if (!resolved.recipients.length) {
+        return { errorStatus: 400, error: "No eligible recipients match the selected audience." };
+      }
+
+      const alreadySent = existing.publishedAt !== null;
+      let sent = existing.recipientCount;
+      if (!alreadySent) {
+        sent = 0;
+        for (let i = 0; i < resolved.recipients.length; i += 500) {
+          const batch = resolved.recipients.slice(i, i + 500);
+          const created = await tx.notification.createMany({
+            data: batch.map(user => ({
+              userId: user.id,
+              createdById: req.userId,
+              title: existing.title,
+              body: existing.body,
+              category: existing.category,
+              metadata: { audience: existing.audience, announcementId: existing.id }
+            }))
+          });
+          sent += created.count;
+        }
+      }
+
+      const updated = await tx.announcement.update({
+        where: { id },
+        data: {
+          status: "PUBLISHED",
+          publishedAt: existing.publishedAt || new Date(),
+          unpublishedAt: null,
+          recipientCount: sent
+        },
+        include: { createdBy: { select: { id: true, name: true, email: true } } }
+      });
+
+      await writeAuditLog(tx, {
+        actor,
+        action: "ANNOUNCEMENT_PUBLISHED",
+        targetType: "ANNOUNCEMENT",
+        targetId: updated.id,
+        summary: `${alreadySent ? "Republished" : "Published"} announcement "${updated.title}" (${sent} recipients).`,
+        metadata: {
+          audience: updated.audience,
+          category: updated.category,
+          recipientCount: sent,
+          republished: alreadySent
+        }
+      });
+
+      return { announcement: updated };
+    }, {
+      isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+      maxWait: 5000,
+      timeout: 30000
+    });
+
+    if (outcome.errorStatus) return res.status(outcome.errorStatus).json({ error: outcome.error });
+    if (outcome.alreadyPublished) {
+      return res.status(409).json({ error: "This announcement is already published." });
     }
-
-    const updated = await prisma.announcement.update({
-      where: { id },
-      data: { status: "PUBLISHED", publishedAt: existing.publishedAt || new Date(), unpublishedAt: null, recipientCount: sent },
-      include: { createdBy: { select: { id: true, name: true, email: true } } }
-    });
-
-    await writeAuditLog(prisma, {
-      actor,
-      action: "ANNOUNCEMENT_PUBLISHED",
-      targetType: "ANNOUNCEMENT",
-      targetId: updated.id,
-      summary: `${alreadySent ? "Republished" : "Published"} announcement "${updated.title}" (${sent} recipients).`,
-      metadata: { audience: updated.audience, category: updated.category, recipientCount: sent, republished: alreadySent }
-    });
-
-    res.json({ ok: true, announcement: updated });
-  } catch (error) { next(error); }
+    return res.json({ ok: true, announcement: outcome.announcement });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") {
+      return res.status(409).json({ error: "Publishing conflicted with another update. Please refresh and retry." });
+    }
+    next(error);
+  }
 });
 
 router.post("/announcements/:id/unpublish", sensitiveWriteLimiter, async (req, res, next) => {
