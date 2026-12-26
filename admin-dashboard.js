@@ -332,35 +332,59 @@
   const shell = $("ad-shell");
   const sidebar = $("ad-sidebar");
   const scrim = $("ad-scrim");
-  const collapseBtn = $("ad-collapse-btn");
   const mobileMenuBtn = $("ad-mobile-menu-btn");
+  const desktopSidebarMedia = window.matchMedia("(min-width: 1200px)");
+  let previousBodyOverflow = "";
+  let drawerWasOpened = false;
 
-  function setSidebarCollapsed(collapsed) {
-    const val = Boolean(collapsed);
-    shell.classList.toggle("is-collapsed", val);
-    collapseBtn.setAttribute("aria-expanded", String(!val));
-    collapseBtn.setAttribute("aria-label", val ? "Expand sidebar" : "Collapse sidebar");
-    collapseBtn.setAttribute("title", val ? "Expand sidebar" : "Collapse sidebar");
-    collapseBtn.innerHTML = val
-      ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>'
-      : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
-    try { localStorage.setItem(COLLAPSE_KEY, String(val)); } catch {}
-  }
-
-  function setMobileDrawer(open) {
-    const val = Boolean(open);
+  function setMobileDrawer(open, options = {}) {
+    const desktop = desktopSidebarMedia.matches;
+    const val = !desktop && Boolean(open);
+    const wasOpen = sidebar.classList.contains("is-open");
     sidebar.classList.toggle("is-open", val);
     scrim.classList.toggle("is-open", val);
+    sidebar.setAttribute("aria-hidden", String(!desktop && !val));
+    scrim.setAttribute("aria-hidden", String(!val));
     mobileMenuBtn.setAttribute("aria-expanded", String(val));
+    mobileMenuBtn.setAttribute("aria-label", val ? "Close navigation menu" : "Open navigation menu");
+
+    if (val && !wasOpen) {
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      drawerWasOpened = true;
+      if (!options.skipFocus) {
+        const firstLink = sidebar.querySelector("button:not([disabled]), a[href]");
+        if (firstLink) firstLink.focus();
+      }
+    } else if (!val && wasOpen) {
+      document.body.style.overflow = previousBodyOverflow;
+      if (drawerWasOpened && !desktop && !options.skipFocus) mobileMenuBtn.focus();
+      drawerWasOpened = false;
+    }
   }
 
-  try {
-    if (localStorage.getItem(COLLAPSE_KEY) === "true") setSidebarCollapsed(true);
-  } catch {}
+  function syncSidebarMode() {
+    // The desktop sidebar is fixed and always visible; tablet/mobile use a drawer.
+    shell.classList.remove("is-collapsed");
+    if (desktopSidebarMedia.matches) {
+      setMobileDrawer(false, { skipFocus: true });
+      sidebar.setAttribute("aria-hidden", "false");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+      mobileMenuBtn.setAttribute("aria-label", "Open navigation menu");
+      document.body.style.overflow = previousBodyOverflow;
+    } else if (!sidebar.classList.contains("is-open")) {
+      sidebar.setAttribute("aria-hidden", "true");
+    }
+  }
 
-  collapseBtn.addEventListener("click", () => setSidebarCollapsed(!shell.classList.contains("is-collapsed")));
   mobileMenuBtn.addEventListener("click", () => setMobileDrawer(!sidebar.classList.contains("is-open")));
   scrim.addEventListener("click", () => setMobileDrawer(false));
+  syncSidebarMode();
+  if (typeof desktopSidebarMedia.addEventListener === "function") {
+    desktopSidebarMedia.addEventListener("change", syncSidebarMode);
+  } else if (typeof desktopSidebarMedia.addListener === "function") {
+    desktopSidebarMedia.addListener(syncSidebarMode);
+  }
   $("ad-logout-btn").addEventListener("click", logout);
   $("ad-refresh-btn").addEventListener("click", () => renderCurrentRoute());
 
@@ -368,6 +392,20 @@
     if (e.key === "Escape") {
       if (!modalBackdrop.hidden) closeModal();
       else if (sidebar.classList.contains("is-open")) setMobileDrawer(false);
+    }
+    if (e.key === "Tab" && sidebar.classList.contains("is-open") && !desktopSidebarMedia.matches) {
+      const focusable = [...sidebar.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter(node => node.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -1493,7 +1531,6 @@
             state.overviewDays = settings.preferences.defaultRangeDays;
             state.analyticsDays = settings.preferences.defaultRangeDays === 14 ? 30 : settings.preferences.defaultRangeDays;
           }
-          if (settings.preferences.sidebarCollapsed) setSidebarCollapsed(true);
         }
       } catch {}
 
