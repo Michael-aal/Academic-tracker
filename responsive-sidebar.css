@@ -146,3 +146,83 @@ body.dashboard-drawer-open{overflow:hidden}
 #student-sidebar .side-nav::-webkit-scrollbar-thumb:hover,
 #uni-sidebar .uni-nav::-webkit-scrollbar-thumb:hover,
 #ad-sidebar .ad-nav::-webkit-scrollbar-thumb:hover{background:rgba(167,139,250,.5)}
+
+/* Secondary-school dashboard: bring its existing sidebar into the shared Study Tracer visual system. */
+#student-sidebar{
+  background:linear-gradient(180deg,#110d1b 0%,#0d0a16 100%)!important;
+  border-right:1px solid rgba(167,139,250,.16)!important;
+  box-shadow:12px 0 34px rgba(0,0,0,.16);
+  color:#f5f3ff;
+}
+#student-sidebar .brand{
+  min-height:42px;padding:2px 7px;gap:11px;
+  color:#f5f3ff;font:800 15px/1.2 Manrope,"DM Sans",system-ui,sans-serif;
+  text-decoration:none;
+}
+#student-sidebar .brand-mark{
+  display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;
+  border:1px solid rgba(167,139,250,.3);border-radius:11px;
+  background:linear-gradient(145deg,rgba(139,92,246,.28),rgba(139,92,246,.08));
+  color:#d8ccff;font-weight:800;
+}
+#student-sidebar .brand .muted{color:#b69cff}
+#student-sidebar .side-nav{
+  display:flex;flex-direction:column;gap:5px;
+  padding:3px 0 10px;scrollbar-width:thin;
+  scrollbar-color:rgba(167,139,250,.28) transparent;
+}
+#student-sidebar .side-nav .nav-link{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:43px;
+  padding:10px 12px;border:1px solid transparent;border-radius:11px;
+  background:transparent;color:#bdb3ce;
+  font:600 12.5px/1.3 "DM Sans",system-ui,sans-serif;
+  text-align:left;text-decoration:none;white-space:nowrap;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+#student-sidebar .side-nav .nav-link:hover{
+  color:#fff;background:rgba(167,139,250,.09);border-color:rgba(167,139,250,.12);
+}
+#student-sidebar .side-nav .nav-link.active,
+#student-sidebar .side-nav .nav-link[aria-current="page"]{
+  color:#fff;background:linear-gradient(100deg,rgba(124,83,219,.28),rgba(124,83,219,.08));
+  border-color:rgba(167,139,250,.22);box-shadow:inset 3px 0 #a78bfa;
+}
+#student-sidebar .sidebar-icon{
+  display:grid!important;place-items:center;width:19px;height:19px;flex:0 0 19px;
+  color:#a995d8;font-size:17px;line-height:1;
+}
+#student-sidebar .nav-link.active .sidebar-icon{color:#d8ccff}
+#student-sidebar .nav-label{display:inline!important;min-width:0}
+#student-sidebar .sidebar-note{
+  padding:12px 10px 2px;border-top:1px solid rgba(167,139,250,.14);
+  color:#9389a9;font-size:10.5px;line-height:1.6;
+}
+#student-sidebar .status-dot{background:#a78bfa;box-shadow:0 0 0 3px rgba(167,139,250,.12)}
+#student-sidebar .side-nav .nav-link:focus-visible{
+  outline:2px solid #a78bfa;outline-offset:2px;
+}
+#student-sidebar .side-nav::-webkit-scrollbar{width:5px}
+#student-sidebar .side-nav::-webkit-scrollbar-track{background:transparent}
+#student-sidebar .side-nav::-webkit-scrollbar-thumb{background:rgba(167,139,250,.25);border-radius:99px}
+#student-sidebar .side-nav::-webkit-scrollbar-thumb:hover{background:rgba(167,139,250,.5)}
+
+/* The global header owns the single responsive menu control on dashboard pages. */
+#dashboard-sidebar-toggle,#uni-sidebar-toggle{display:none!important}
+@media(min-width:1200px){
+  #student-sidebar{gap:20px;padding:22px 14px 16px}
+  .app-shell.is-sidebar-collapsed #student-sidebar .brand>span:last-child,
+  .app-shell.is-sidebar-collapsed #student-sidebar .nav-label,
+  .app-shell.is-sidebar-collapsed #student-sidebar .sidebar-note{display:none!important}
+  .app-shell.is-sidebar-collapsed #student-sidebar .brand{justify-content:center;padding-inline:0}
+  .app-shell.is-sidebar-collapsed #student-sidebar .nav-link{justify-content:center;gap:0;padding-inline:0;font-size:0}
+  .app-shell.is-sidebar-collapsed #student-sidebar .sidebar-icon{display:grid!important;font-size:18px}
+}
+@media(max-width:1199px){
+  #student-sidebar{gap:18px;padding:22px 14px 18px}
+  #student-sidebar .side-nav{flex:1 1 auto;min-height:0;overflow-y:auto}
+  #student-sidebar .sidebar-note{flex:0 0 auto;margin-top:0}
+  #student-sidebar .nav-label{display:inline!important}
+}
+@media(max-width:680px){
+  #student-sidebar{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+}
