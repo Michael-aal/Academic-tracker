@@ -1,0 +1,55 @@
+/* Study Tracer — shared tool-page video hero */
+.tool-video-hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(167,139,250,.2);
+  border-radius:22px;
+  background-color:#110d1b!important;
+  background-size:cover!important;
+  background-position:center!important;
+  min-height:190px;
+}
+.tool-video-hero > :not(.tool-video-media){position:relative;z-index:1}
+.tool-video-media{
+  position:absolute;
+  z-index:0;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  background:#110d1b;
+}
+.tool-video-media video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity .7s ease;
+}
+.tool-video-hero.tool-video-playing .tool-video-media video{opacity:1}
+.tool-video-scrim{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(11,8,18,.94) 0%,rgba(11,8,18,.78) 48%,rgba(11,8,18,.38) 100%),
+    linear-gradient(0deg,rgba(11,8,18,.72),rgba(11,8,18,.16));
+}
+.tool-video-hero h1,
+.tool-video-hero h2,
+.tool-video-hero p,
+.tool-video-hero a,
+.tool-video-hero button,
+.tool-video-hero span,
+.tool-video-hero strong,
+.tool-video-hero small{position:relative;z-index:1}
+@media(max-width:640px){
+  .tool-video-hero{min-height:170px;border-radius:16px}
+  .tool-video-scrim{background:linear-gradient(90deg,rgba(11,8,18,.9),rgba(11,8,18,.62)),linear-gradient(0deg,rgba(11,8,18,.5),rgba(11,8,18,.16))}
+}
+@media(prefers-reduced-motion:reduce){
+  .tool-video-media video{display:none}
+  .tool-video-media{background:transparent}
+  .tool-video-hero.tool-video-playing .tool-video-media video{opacity:0}
+}
